@@ -1,0 +1,180 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eclipse Flavor Pop | Beomy.ai</title><link rel="stylesheet" href="hub.css?v=21"><link rel="canonical" href="https://simseonbeom.github.io/8b-studio-gallery/ko-eclipse.html"><meta property="og:title" content="Eclipse Flavor Pop | Beomy.ai">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beomy.ai">
+<meta property="og:url" content="https://simseonbeom.github.io/8b-studio-gallery/ko-eclipse.html">
+<meta property="og:description" content="틴이 열리는 순간, 과즙과 캔디가 화면 가득 퍼집니다. 스크롤하거나 제품을 눌러 세 가지 맛을 만나보세요.">
+<meta property="og:image" content="https://simseonbeom.github.io/8b-studio-gallery/assets/Flavor-Pop.jpg">
+<meta property="og:image:alt" content="Eclipse Flavor Pop | Beomy.ai">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eclipse Flavor Pop | Beomy.ai">
+<meta name="twitter:description" content="틴이 열리는 순간, 과즙과 캔디가 화면 가득 퍼집니다. 스크롤하거나 제품을 눌러 세 가지 맛을 만나보세요.">
+<meta name="twitter:image" content="https://simseonbeom.github.io/8b-studio-gallery/assets/Flavor-Pop.jpg">
+<meta name="description" content="틴이 열리는 순간, 과즙과 캔디가 화면 가득 퍼집니다. 스크롤하거나 제품을 눌러 세 가지 맛을 만나보세요.">
+<link rel="stylesheet" href="studio.css?v=19"><link rel="alternate" hreflang="en" href="https://simseonbeom.github.io/8b-studio-gallery/en-eclipse.html"><link rel="alternate" hreflang="ko" href="https://simseonbeom.github.io/8b-studio-gallery/ko-eclipse.html">
+<script>
+function getPref(key){try{return localStorage.getItem('beomy-'+key)}catch{return null}}
+function setPref(key,val){try{localStorage.setItem('beomy-'+key,val)}catch{}}
+const darkPref=matchMedia('(prefers-color-scheme: dark)');
+document.documentElement.dataset.theme=getPref('theme')||(darkPref.matches?'dark':'light');
+</script></head><body><a class="skip" href="#gallery">갤러리로 건너뛰기</a>
+<header><div class="wrap"><a class="logo" href="ko.html"><span>Beomy</span>.ai</a><nav><a class="navhome" href="#gallery">갤러리</a><button id="saved" aria-pressed="false"></button><button class="guide">이용 가이드</button><div class="settings">
+<a id="locale" href="en.html" lang="en" hreflang="en" aria-label="EN Switch to English"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+<button id="theme"></button><button id="motion"></button></div></nav></div></header>
+<div class="banner" role="region" aria-labelledby="headline"><div class="hero wrap"><div><span class="eyebrow">Beomy의 인터랙티브 웹 아카이브</span>
+<h1 id="headline" lang="en">Web design?<br>A piece of cake <em>:)</em></h1>
+<p>웹사이트를 직접 체험하고, 영문 프롬프트와 제작 자료를 무료로 받아보세요.</p></div>
+<img src="assets/cake.svg" alt="" class="cake"></div></div>
+<main class="wrap">
+<div class="bar" id="gallery" tabindex="-1" role="group" aria-label="Gallery"><div class="control" role="group" aria-label="작품 필터"><button aria-pressed="true" id="all">전체</button><button aria-pressed="false" id="book">북마크</button></div>
+<div class="tabs" role="group" aria-label="보기 방식"><button aria-pressed="true">웹사이트</button><button aria-pressed="false">프롬프트</button><button aria-pressed="false">레퍼런스</button></div>
+<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="작품, 키워드 검색" aria-label="작품 검색"><kbd aria-hidden="true">⌘ K</kbd></label></div>
+<div role="status" id="results" class="sr"></div><section aria-label="갤러리" id="cards"></section>
+<footer><strong><span>Beomy</span>.ai</strong><span>개인 콘셉트 작업 · 각 브랜드의 상표와 이미지는 해당 권리자에게 귀속됩니다.</span></footer></main>
+<dialog aria-labelledby="otherTitle"><div class="modalbar"><strong id="otherTitle"></strong><a target="_blank" rel="noopener"></a><button class="close" aria-label="닫기"></button></div><div id="content"></div></dialog><dialog id="details" aria-labelledby="projectTitle"></dialog><div role="status" class="toast"></div>
+<script src="catalog.js?v=19"></script>
+<script>
+const $=s=>document.querySelector(s),dialog=$('dialog'),paths={copy:'M9 9h11v12H9z M15 6V3H4v12h2',bookmark:'M5 3h14v18l-7-5-7 5Z',guide:'M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 5v15',up:'M5 19 19 5M6 5h13v13',down:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',x:'M5 5l14 14M5 19 19 5',image:'M3 4h18v16H3z M3 16l6-6 5 6 3-3 4 4M16 8h.1',play:'M6 4v16l14-8Z',expand:'M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7',check:'M4 12l5 5 11-11'};
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[n]+'"/></svg>';
+let saved=new Set(),only=false,timeout;
+try{saved=new Set(JSON.parse(localStorage.getItem('promptshelf-saved')||'[]'))}catch{}
+function toast(t){clearTimeout(timeout);$('.toast').textContent=t;timeout=setTimeout(()=>$('.toast').textContent='',2400)}
+$('.close').innerHTML=icon('x');$('.close').onclick=()=>dialog.close();dialog.onclose=()=>$('#content').replaceChildren();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+function modal(name,cls,html,url,download=false){
+ dialog.querySelector('.livecopy')?.remove(); dialog.className=cls;$('.modalbar strong').textContent=name;const link=$('.modalbar a');link.style.display=url?'inline-flex':'none';link.href=url||'#';link.toggleAttribute('download',download);link.innerHTML=download?'원본 저장'+icon('down'):'새 탭에서 열기'+icon('up');link.setAttribute('aria-label',link.textContent);$('#content').innerHTML=html;$('#content').style.height=cls==='wide'?'100%':'auto';dialog.showModal()
+}
+$('.guide').insertAdjacentHTML('afterbegin',icon('guide'));$('.guide').onclick=()=>modal('이용 가이드','','<div class="body"><b>01　먼저 체험하세요</b><p>썸네일을 누르면 팝업에서 바로 사이트를 조작할 수 있어요.</p><b>02　프롬프트를 복사하세요</b><p>프롬프트 복사 버튼으로 영문 제작 요청 전체를 복사해 코딩 AI에 붙여넣으세요. 이미지 주소와 모션 영상 주소가 포함됩니다.</p><b>03　AI가 링크를 열 수 없다면</b><p>상세 패널에서 ZIP을 받아 압축을 풀고 이미지와 레이어를 함께 첨부하세요. 생성 결과는 도구에 따라 달라집니다.</p><b>04　완성본을 그대로 쓰려면</b><p>이클립스는 HTML 파일을 열고, 다른 사이트는 ZIP 안의 README.txt를 따라 실행하세요. 외부 브랜드 자료를 공개하거나 상업적으로 사용할 경우 권리자의 이용 조건을 확인하세요.</p></div>');
+async function copyPrompt(p,btn){
+ let ok=false;
+ try{await navigator.clipboard.writeText(p.prompt);ok=true}catch{
+ const a=document.createElement('textarea');a.value=p.prompt;a.style='position:fixed;top:0;opacity:0';(dialog.open?dialog:drawer.open?drawer:document.body).append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove();btn.focus({preventScroll:true})}
+ if(!ok){if(dialog.open){const a=document.createElement('textarea');a.value=p.prompt;dialog.querySelector('#content').replaceChildren(a);a.style='width:100%;height:70vh';a.select();return}modal('전체 선택 후 복사하세요','','<div class="body"><textarea readonly aria-label="제작 프롬프트"></textarea></div>');$('textarea').value=p.prompt;$('textarea').select();return}
+ measure('prompt_copy',p);btn.innerHTML=icon('check')+'복사 완료';clearTimeout(btn.timer);btn.timer=setTimeout(()=>btn.innerHTML=icon('copy')+'프롬프트 복사',2100)
+}
+const imageUrl=id=>id.includes('.')?id:'assets/'+id+'.png';
+const drawer=$('#details');
+const baseURL=new URL('./',document.baseURI).href;
+for(const p of catalog)p.prompt=p.prompt.replaceAll('http://127.0.0.1:8774/',()=>baseURL);
+const sizePreview=new ResizeObserver(([entry])=>{
+ const frame=entry.target.querySelector('iframe');
+ if(!frame||!entry.contentRect.height)return;
+ const scale=Math.min(1,entry.contentRect.height/(entry.contentRect.width<600?640:540));
+ frame.style.height=frame.style.width=(100/scale)+'%';
+ frame.style.transform='scale('+scale+')'
+});
+drawer.onclose=()=>{if(!document.querySelector('.tile:focus'))(lastCard?.isConnected?lastCard:$('#all')).focus({preventScroll:true});sizePreview.disconnect();drawer.replaceChildren();leaveProject();placeNotice()};
+drawer.onclick=e=>{if(e.target!==drawer)return;const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()};
+let lastCard;
+function card(p){
+ const el=document.createElement('button');
+ el.className='tile';
+
+ el.setAttribute('aria-haspopup','dialog');
+ el.innerHTML=view===1?`<div class="excerpt"><b>${p.title}</b><p aria-hidden="true" lang="en"></p>${icon('copy')} 영문 프롬프트 보기</div>`:`<span class="cover">${view===2?`<img src="${imageUrl(p.refs[0][0])}" alt="">`:`<video muted loop playsinline preload="none" poster="${p.poster}" data-src="${p.preview}" aria-hidden="true"></video>`}<span>${icon('play')} 체험하기</span></span><span lang="en" class="caption"><b>${p.title}</b><small>${p.type}</small></span>`;
+ if(view===1)el.querySelector('p').textContent=p.prompt;
+ el.dataset.work=p.id;el.onclick=()=>{lastCard=el;visitProject(p)};
+ return el
+}
+function openDetails(p){
+ const q=s=>drawer.querySelector(s);
+ drawer.innerHTML=`<div class="drawerbar"><strong>${p.type}</strong><a href="${p.demo}" target="_blank" rel="noopener">새 탭에서 열기 ${icon('up')}</a><button class="share" aria-live="polite">${shareLabel}</button><button class="save" aria-label="북마크" aria-pressed="${saved.has(p.id)}">${icon('bookmark')}</button><button class="dismiss close" autofocus aria-label="상세 닫기">${icon('x')}</button></div>
+ <div class="stage"><button class="skip" onclick="document.getElementById('projectTitle').focus()">작품 정보로 이동</button><iframe class="experience" title="${p.title}" src="${p.demo}" style="background:center/cover url('${p.poster}')"></iframe></div>
+ <div class="inside" tabindex="0" role="region" aria-labelledby="projectTitle">
+ <h2 lang="en" id="projectTitle" tabindex="-1">${p.title}</h2><div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
+ <p class="summary">${p.intro}</p>
+ <div class="pair"><button class="btn primary copy" aria-live="polite">${icon('copy')}프롬프트 복사</button></div>
+ <p class="addressNote">이미지와 모션 영상 주소 포함${['localhost','127.0.0.1',''].includes(location.hostname)?' · 로컬 링크에 접근할 수 없는 AI에는 ZIP 자료를 함께 첨부하세요.':''}</p>
+ <div class="files">${p.id==='eclipse'?`<a download href="${p.demo}">${icon('down')}완성본 HTML</a>`:''}<a download href="${p.kit}">${icon('down')}${p.id==='eclipse'?'제작 자료':'사이트 및 자료'} ZIP</a></div>
+ <details ${view===1?'open':''}><summary>프롬프트 <small>EN</small></summary><pre lang="en" class="prompt"></pre></details>
+ <details ${view===2?'open':''}><summary>레퍼런스 · ${p.refs.length}</summary>
+ <div class="refs">${p.refs.map(([id,n,d])=>`<div class="ref"><button aria-label="${n} 확대"><img src="${imageUrl(id)}" alt="${n}">${icon('expand')}</button><h3>${n}</h3><p>${d}</p><a download href="${imageUrl(id)}">${icon('down')}원본 저장</a></div>`).join('')}</div></details></div>`;
+ q('.share').onclick=e=>shareProject(p,e.currentTarget);q('.dismiss').onclick=()=>drawer.close();
+ q('.prompt').textContent=p.prompt;
+ q('.copy').onclick=e=>copyPrompt(p,e.currentTarget);
+ q('.save').onclick=()=>{if(saved.has(p.id))saved.delete(p.id);else saved.add(p.id);try{localStorage.setItem('promptshelf-saved',JSON.stringify([...saved]))}catch{}q('.save').setAttribute('aria-pressed',saved.has(p.id));if(only)render();else counts()};
+ drawer.querySelectorAll('.ref button').forEach((b,i)=>b.onclick=()=>{const [id,n]=p.refs[i];modal(n,'photo','<img src="'+imageUrl(id)+'" alt="'+n+'">',imageUrl(id),true)});
+ q('iframe').addEventListener('load',e=>{
+ try{e.target.contentWindow.addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.defaultPrevented&&!dialog.open){event.preventDefault();drawer.close()}})}catch{}
+ });
+ drawer.showModal();placeNotice();drawer.scrollTop=0;
+ if(p.id==='eclipse')sizePreview.observe(q('.stage'));
+}
+let view=0;
+const input=$('.search input');
+function counts(){
+ const n=catalog.filter(p=>saved.has(p.id)).length;
+ $('#saved').innerHTML=icon('bookmark')+'북마크 '+n;
+ $('#saved').setAttribute('aria-pressed',only);$('#book').setAttribute('aria-pressed',only);$('#all').setAttribute('aria-pressed',!only);
+ $('#all').textContent='전체 '+catalog.length;
+}
+
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const visiblePreviews=new Set();
+const root=document.documentElement;
+$('#locale').onclick=()=>setPref('lang',$('#locale').lang);
+if(!/Mac|iPhone|iPad/.test(navigator.platform))$('kbd').textContent='Ctrl K';
+function labelControl(btn,text,path){
+ btn.title=text;btn.setAttribute('aria-label',text);
+ btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+path+'</svg>'
+}
+function themeUI(){
+ const dark=root.dataset.theme==='dark';
+ labelControl($('#theme'),dark?'라이트 모드로 전환':'다크 모드로 전환',dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>')
+}
+themeUI();
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';setPref('theme',root.dataset.theme);themeUI()};
+darkPref.onchange=()=>{if(!getPref('theme')){root.dataset.theme=darkPref.matches?'dark':'light';themeUI()}};
+let paused=reducedMotion.matches||getPref('paused')==='true';
+function motionUI(){
+ root.classList.toggle('paused',paused);
+ labelControl($('#motion'),paused?'미리보기 재생':'미리보기 일시정지',paused?'<path d="M6 4v16l14-8Z"/>':'<path d="M8 5v14M16 5v14" stroke-width="3"/>');
+ syncVideos()
+}
+$('#motion').onclick=()=>{paused=!paused;setPref('paused',paused);motionUI()};
+motionUI();
+function updatePreview(v){
+ if(document.hidden||dialog.open||drawer.open||paused||!visiblePreviews.has(v)||!v.isConnected){
+   v.pause();
+   if(reducedMotion.matches&&paused&&v.hasAttribute('src')){v.removeAttribute('src');v.load()}
+   return
+ }
+ if(!v.hasAttribute('src'))v.src=v.dataset.src;
+ v.muted=true;
+ v.play().catch(()=>{ /* Keep the poster if autoplay is unavailable. */ });
+}
+function syncVideos(){document.querySelectorAll('.tile video').forEach(updatePreview)}
+const observer=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  const v=e.target;
+  if(e.isIntersecting&&e.intersectionRatio>0&&v.isConnected)visiblePreviews.add(v);
+  else visiblePreviews.delete(v);
+  updatePreview(v)
+ }
+},{threshold:[0,0.001]});
+document.addEventListener('visibilitychange',syncVideos);
+window.addEventListener('pageshow',syncVideos);
+reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;motionUI()});
+new MutationObserver(syncVideos).observe(dialog,{attributes:true,attributeFilter:['open']});
+new MutationObserver(syncVideos).observe(drawer,{attributes:true,attributeFilter:['open']});
+function render(){
+ counts();const term=input.value.trim().toLowerCase();
+ const list=catalog.filter(p=>(!only||saved.has(p.id))&&[p.title,p.type,...p.tags,...p.shots.flat(),p.intro,p.prompt].join(' ').toLowerCase().includes(term));
+ observer.disconnect();
+ visiblePreviews.clear();
+ syncVideos();
+ $('#results').textContent='작품 수 '+list.length;
+ $('#cards').replaceChildren(...list.map(card));
+ document.querySelectorAll('.tile video').forEach(v=>observer.observe(v));
+ if(!list.length){$('#cards').innerHTML='<div class="empty">'+(term?'검색 결과가 없어요.':'아직 북마크한 작품이 없어요.')+'<br><button>전체 작품 보기</button></div>';$('.empty button').onclick=()=>{input.value='';only=false;switchView(0);$('#all').focus()}}
+}
+function switchView(i,focus=false){
+ view=i;document.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));render();if(focus)$('#gallery').scrollIntoView();
+}
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>switchView(i));
+$('#saved').onclick=()=>{only=!only;input.value='';switchView(0,true)};
+$('#all').onclick=()=>{only=false;input.value='';render()};
+$('#book').onclick=()=>{only=true;render()};
+input.oninput=render;
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey)&&!drawer.open&&!dialog.open){e.preventDefault();input.focus()}});
+render();
+</script><script src="hub.js?v=21"></script></body></html>

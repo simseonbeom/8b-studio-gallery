@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>akka.zip | Beomy.ai</title><link rel="stylesheet" href="hub.css?v=21"><link rel="canonical" href="https://simseonbeom.github.io/8b-studio-gallery/en-akka.html"><meta property="og:title" content="akka.zip | Beomy.ai">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beomy.ai">
+<meta property="og:url" content="https://simseonbeom.github.io/8b-studio-gallery/en-akka.html">
+<meta property="og:description" content="Move the pointer or scroll through a floating image archive. Choose EN in the demo for English. Sign-in and AI tagging are unavailable in this preview.">
+<meta property="og:image" content="https://simseonbeom.github.io/8b-studio-gallery/assets/akka.jpg">
+<meta property="og:image:alt" content="akka.zip | Beomy.ai">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="akka.zip | Beomy.ai">
+<meta name="twitter:description" content="Move the pointer or scroll through a floating image archive. Choose EN in the demo for English. Sign-in and AI tagging are unavailable in this preview.">
+<meta name="twitter:image" content="https://simseonbeom.github.io/8b-studio-gallery/assets/akka.jpg">
+<meta name="description" content="Move the pointer or scroll through a floating image archive. Choose EN in the demo for English. Sign-in and AI tagging are unavailable in this preview.">
+<link rel="stylesheet" href="studio.css?v=19"><link rel="alternate" hreflang="en" href="https://simseonbeom.github.io/8b-studio-gallery/en-akka.html"><link rel="alternate" hreflang="ko" href="https://simseonbeom.github.io/8b-studio-gallery/ko-akka.html">
+<script>
+function getPref(key){try{return localStorage.getItem('beomy-'+key)}catch{return null}}
+function setPref(key,val){try{localStorage.setItem('beomy-'+key,val)}catch{}}
+const darkPref=matchMedia('(prefers-color-scheme: dark)');
+document.documentElement.dataset.theme=getPref('theme')||(darkPref.matches?'dark':'light');
+</script></head><body><a class="skip" href="#gallery">Skip to gallery</a>
+<header><div class="wrap"><a class="logo" href="en.html"><span>Beomy</span>.ai</a><nav><a class="navhome" href="#gallery">Gallery</a><button id="saved" aria-pressed="false"></button><button class="guide">Guide</button><div class="settings">
+<a id="locale" href="ko.html" lang="ko" hreflang="ko" aria-label="KO 한국어로 전환"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>KO</a>
+<button id="theme"></button><button id="motion"></button></div></nav></div></header>
+<div class="banner" role="region" aria-labelledby="headline"><div class="hero wrap"><div><span class="eyebrow">Interactive web archive by Beomy</span>
+<h1 id="headline" lang="en">Web design?<br>A piece of cake <em>:)</em></h1>
+<p>Try live sites and get the prompts and design assets for free.</p></div>
+<img src="assets/cake.svg" alt="" class="cake"></div></div>
+<main class="wrap">
+<div class="bar" id="gallery" tabindex="-1" role="group" aria-label="Gallery"><div class="control" role="group" aria-label="Filter projects"><button aria-pressed="true" id="all">All</button><button aria-pressed="false" id="book">Saved</button></div>
+<div class="tabs" role="group" aria-label="Gallery view"><button aria-pressed="true">Sites</button><button aria-pressed="false">Prompts</button><button aria-pressed="false">References</button></div>
+<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Search projects" aria-label="Search projects"><kbd aria-hidden="true">⌘ K</kbd></label></div>
+<div role="status" id="results" class="sr"></div><section aria-label="Gallery" id="cards"></section>
+<footer><strong><span>Beomy</span>.ai</strong><span>Independent concepts. Trademarks and images belong to their respective owners.</span></footer></main>
+<dialog aria-labelledby="otherTitle"><div class="modalbar"><strong id="otherTitle"></strong><a target="_blank" rel="noopener"></a><button class="close" aria-label="Close"></button></div><div id="content"></div></dialog><dialog id="details" aria-labelledby="projectTitle"></dialog><div role="status" class="toast"></div>
+<script src="catalog.js?v=19"></script>
+<script>
+const $=s=>document.querySelector(s),dialog=$('dialog'),paths={copy:'M9 9h11v12H9z M15 6V3H4v12h2',bookmark:'M5 3h14v18l-7-5-7 5Z',guide:'M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 5v15',up:'M5 19 19 5M6 5h13v13',down:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',x:'M5 5l14 14M5 19 19 5',image:'M3 4h18v16H3z M3 16l6-6 5 6 3-3 4 4M16 8h.1',play:'M6 4v16l14-8Z',expand:'M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7',check:'M4 12l5 5 11-11'};
+const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[n]+'"/></svg>';
+let saved=new Set(),only=false,timeout;
+try{saved=new Set(JSON.parse(localStorage.getItem('promptshelf-saved')||'[]'))}catch{}
+function toast(t){clearTimeout(timeout);$('.toast').textContent=t;timeout=setTimeout(()=>$('.toast').textContent='',2400)}
+$('.close').innerHTML=icon('x');$('.close').onclick=()=>dialog.close();dialog.onclose=()=>$('#content').replaceChildren();dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+function modal(name,cls,html,url,download=false){
+ dialog.querySelector('.livecopy')?.remove(); dialog.className=cls;$('.modalbar strong').textContent=name;const link=$('.modalbar a');link.style.display=url?'inline-flex':'none';link.href=url||'#';link.toggleAttribute('download',download);link.innerHTML=download?'Download'+icon('down'):'Open in new tab'+icon('up');link.setAttribute('aria-label',link.textContent);$('#content').innerHTML=html;$('#content').style.height=cls==='wide'?'100%':'auto';dialog.showModal()
+}
+$('.guide').insertAdjacentHTML('afterbegin',icon('guide'));$('.guide').onclick=()=>modal('Guide','','<div class="body"><b>01　Try a live site</b><p>Select a thumbnail to explore the live site. Press Escape to return to the gallery.</p><b>02　Copy the prompt</b><p>Select Copy prompt and paste the text into your AI coding tool. It includes image and video URLs.</p><b>03　If your tool cannot open the links</b><p>Download and unzip the kit, then attach the images and layers. Results vary by tool.</p><b>04　Run a local copy</b><p>Open the Eclipse HTML file or follow the README.txt in the other kits. Check usage rights before distributing or using brand assets commercially.</p></div>');
+async function copyPrompt(p,btn){
+ let ok=false;
+ try{await navigator.clipboard.writeText(p.prompt);ok=true}catch{
+ const a=document.createElement('textarea');a.value=p.prompt;a.style='position:fixed;top:0;opacity:0';(dialog.open?dialog:drawer.open?drawer:document.body).append(a);a.select();try{ok=document.execCommand('copy')}catch{}a.remove();btn.focus({preventScroll:true})}
+ if(!ok){if(dialog.open){const a=document.createElement('textarea');a.value=p.prompt;dialog.querySelector('#content').replaceChildren(a);a.style='width:100%;height:70vh';a.select();return}modal('Select all and copy','','<div class="body"><textarea readonly aria-label="Design prompt"></textarea></div>');$('textarea').value=p.prompt;$('textarea').select();return}
+ measure('prompt_copy',p);btn.innerHTML=icon('check')+'Copied';clearTimeout(btn.timer);btn.timer=setTimeout(()=>btn.innerHTML=icon('copy')+'Copy prompt',2100)
+}
+const imageUrl=id=>id.includes('.')?id:'assets/'+id+'.png';
+const drawer=$('#details');
+const descriptions=[["Slide open a tin and watch fruit and mints burst into view. Scroll or select a pack to explore three flavors.", ["GSAP", "Scroll transitions", "Parallax", "Responsive"], ["Watermelon concept", "Packaging photo"], ["Coral burst, arched lettering and a tilted tin. Created with Higgsfield Nano Banana 3.", "The watermelon, peach and peppermint tins used in the demo."]], ["Scroll past the floating serum bottle to reveal the PLAIN story and product range. The live site is in Korean.", ["Beauty", "Skincare", "Next.js", "GSAP", "Lenis"], ["Opening frame", "On scroll"], ["Serum bottle against a translucent background.", "The brand statement fills with color as you scroll."]], ["Explore the curves and textures of a lounge chair, then switch upholstery colors. The live site includes Korean text.", ["Furniture", "Interiors", "GSAP", "ScrollSmoother"], ["Opening frame", "On scroll"], ["A sculptural chair layered over a bold wordmark.", "Product photography and specifications."]], ["Move the pointer or scroll through a floating image archive. Choose EN in the demo for English. Sign-in and AI tagging are unavailable in this preview.", ["Image archive", "Three.js", "React", "GSAP"], ["Opening frame", "On scroll"], ["A serif heading surrounded by scattered cards.", "Reference images arranged at different depths."]]];
+catalog.forEach((p,i)=>{const [intro,tags,names,alts]=descriptions[i];p.intro=intro;p.tags=tags;p.refs=p.refs.map(([url],j)=>[url,names[j],alts[j]])});
+const baseURL=new URL('./',document.baseURI).href;
+for(const p of catalog)p.prompt=p.prompt.replaceAll('http://127.0.0.1:8774/',()=>baseURL);
+const sizePreview=new ResizeObserver(([entry])=>{
+ const frame=entry.target.querySelector('iframe');
+ if(!frame||!entry.contentRect.height)return;
+ const scale=Math.min(1,entry.contentRect.height/(entry.contentRect.width<600?640:540));
+ frame.style.height=frame.style.width=(100/scale)+'%';
+ frame.style.transform='scale('+scale+')'
+});
+drawer.onclose=()=>{if(!document.querySelector('.tile:focus'))(lastCard?.isConnected?lastCard:$('#all')).focus({preventScroll:true});sizePreview.disconnect();drawer.replaceChildren();leaveProject();placeNotice()};
+drawer.onclick=e=>{if(e.target!==drawer)return;const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()};
+let lastCard;
+function card(p){
+ const el=document.createElement('button');
+ el.className='tile';
+
+ el.setAttribute('aria-haspopup','dialog');
+ el.innerHTML=view===1?`<div class="excerpt"><b>${p.title}</b><p aria-hidden="true" lang="en"></p>${icon('copy')} View prompt</div>`:`<span class="cover">${view===2?`<img src="${imageUrl(p.refs[0][0])}" alt="">`:`<video muted loop playsinline preload="none" poster="${p.poster}" data-src="${p.preview}" aria-hidden="true"></video>`}<span>${icon('play')} Explore</span></span><span lang="en" class="caption"><b>${p.title}</b><small>${p.type}</small></span>`;
+ if(view===1)el.querySelector('p').textContent=p.prompt;
+ el.dataset.work=p.id;el.onclick=()=>{lastCard=el;visitProject(p)};
+ return el
+}
+function openDetails(p){
+ const q=s=>drawer.querySelector(s);
+ drawer.innerHTML=`<div class="drawerbar"><strong>${p.type}</strong><a href="${p.demo}" target="_blank" rel="noopener">Open in new tab ${icon('up')}</a><button class="share" aria-live="polite">${shareLabel}</button><button class="save" aria-label="Bookmark" aria-pressed="${saved.has(p.id)}">${icon('bookmark')}</button><button class="dismiss close" autofocus aria-label="Close project">${icon('x')}</button></div>
+ <div class="stage"><button class="skip" onclick="document.getElementById('projectTitle').focus()">Skip to project details</button><iframe class="experience" title="${p.title}" src="${p.demo}" style="background:center/cover url('${p.poster}')"></iframe></div>
+ <div class="inside" tabindex="0" role="region" aria-labelledby="projectTitle">
+ <h2 lang="en" id="projectTitle" tabindex="-1">${p.title}</h2><div class="tags">${p.tags.map(t=>'<span>'+t+'</span>').join('')}</div>
+ <p class="summary">${p.intro}</p>
+ <div class="pair"><button class="btn primary copy" aria-live="polite">${icon('copy')}Copy prompt</button></div>
+ <p class="addressNote">Includes image and motion reference links${['localhost','127.0.0.1',''].includes(location.hostname)?' · If local links are unavailable, attach the files from the ZIP.':''}</p>
+ <div class="files">${p.id==='eclipse'?`<a download href="${p.demo}">${icon('down')}HTML</a>`:''}<a download href="${p.kit}">${icon('down')}${p.id==='eclipse'?'Assets':'Site & assets'} ZIP</a></div>
+ <details ${view===1?'open':''}><summary>Prompt <small>EN</small></summary><pre lang="en" class="prompt"></pre></details>
+ <details ${view===2?'open':''}><summary>References · ${p.refs.length}</summary>
+ <div class="refs">${p.refs.map(([id,n,d])=>`<div class="ref"><button aria-label="${n} Zoom"><img src="${imageUrl(id)}" alt="${n}">${icon('expand')}</button><h3>${n}</h3><p>${d}</p><a download href="${imageUrl(id)}">${icon('down')}Download</a></div>`).join('')}</div></details></div>`;
+ q('.share').onclick=e=>shareProject(p,e.currentTarget);q('.dismiss').onclick=()=>drawer.close();
+ q('.prompt').textContent=p.prompt;
+ q('.copy').onclick=e=>copyPrompt(p,e.currentTarget);
+ q('.save').onclick=()=>{if(saved.has(p.id))saved.delete(p.id);else saved.add(p.id);try{localStorage.setItem('promptshelf-saved',JSON.stringify([...saved]))}catch{}q('.save').setAttribute('aria-pressed',saved.has(p.id));if(only)render();else counts()};
+ drawer.querySelectorAll('.ref button').forEach((b,i)=>b.onclick=()=>{const [id,n]=p.refs[i];modal(n,'photo','<img src="'+imageUrl(id)+'" alt="'+n+'">',imageUrl(id),true)});
+ q('iframe').addEventListener('load',e=>{
+ try{e.target.contentWindow.addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.defaultPrevented&&!dialog.open){event.preventDefault();drawer.close()}})}catch{}
+ });
+ drawer.showModal();placeNotice();drawer.scrollTop=0;
+ if(p.id==='eclipse')sizePreview.observe(q('.stage'));
+}
+let view=0;
+const input=$('.search input');
+function counts(){
+ const n=catalog.filter(p=>saved.has(p.id)).length;
+ $('#saved').innerHTML=icon('bookmark')+'Saved '+n;
+ $('#saved').setAttribute('aria-pressed',only);$('#book').setAttribute('aria-pressed',only);$('#all').setAttribute('aria-pressed',!only);
+ $('#all').textContent='All '+catalog.length;
+}
+
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const visiblePreviews=new Set();
+const root=document.documentElement;
+$('#locale').onclick=()=>setPref('lang',$('#locale').lang);
+if(!/Mac|iPhone|iPad/.test(navigator.platform))$('kbd').textContent='Ctrl K';
+function labelControl(btn,text,path){
+ btn.title=text;btn.setAttribute('aria-label',text);
+ btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24">'+path+'</svg>'
+}
+function themeUI(){
+ const dark=root.dataset.theme==='dark';
+ labelControl($('#theme'),dark?'Switch to light mode':'Switch to dark mode',dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>')
+}
+themeUI();
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';setPref('theme',root.dataset.theme);themeUI()};
+darkPref.onchange=()=>{if(!getPref('theme')){root.dataset.theme=darkPref.matches?'dark':'light';themeUI()}};
+let paused=reducedMotion.matches||getPref('paused')==='true';
+function motionUI(){
+ root.classList.toggle('paused',paused);
+ labelControl($('#motion'),paused?'Play previews':'Pause previews',paused?'<path d="M6 4v16l14-8Z"/>':'<path d="M8 5v14M16 5v14" stroke-width="3"/>');
+ syncVideos()
+}
+$('#motion').onclick=()=>{paused=!paused;setPref('paused',paused);motionUI()};
+motionUI();
+function updatePreview(v){
+ if(document.hidden||dialog.open||drawer.open||paused||!visiblePreviews.has(v)||!v.isConnected){
+   v.pause();
+   if(reducedMotion.matches&&paused&&v.hasAttribute('src')){v.removeAttribute('src');v.load()}
+   return
+ }
+ if(!v.hasAttribute('src'))v.src=v.dataset.src;
+ v.muted=true;
+ v.play().catch(()=>{ /* Keep the poster if autoplay is unavailable. */ });
+}
+function syncVideos(){document.querySelectorAll('.tile video').forEach(updatePreview)}
+const observer=new IntersectionObserver(entries=>{
+ for(const e of entries){
+  const v=e.target;
+  if(e.isIntersecting&&e.intersectionRatio>0&&v.isConnected)visiblePreviews.add(v);
+  else visiblePreviews.delete(v);
+  updatePreview(v)
+ }
+},{threshold:[0,0.001]});
+document.addEventListener('visibilitychange',syncVideos);
+window.addEventListener('pageshow',syncVideos);
+reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;motionUI()});
+new MutationObserver(syncVideos).observe(dialog,{attributes:true,attributeFilter:['open']});
+new MutationObserver(syncVideos).observe(drawer,{attributes:true,attributeFilter:['open']});
+function render(){
+ counts();const term=input.value.trim().toLowerCase();
+ const list=catalog.filter(p=>(!only||saved.has(p.id))&&[p.title,p.type,...p.tags,...p.shots.flat(),p.intro,p.prompt].join(' ').toLowerCase().includes(term));
+ observer.disconnect();
+ visiblePreviews.clear();
+ syncVideos();
+ $('#results').textContent='Project count '+list.length;
+ $('#cards').replaceChildren(...list.map(card));
+ document.querySelectorAll('.tile video').forEach(v=>observer.observe(v));
+ if(!list.length){$('#cards').innerHTML='<div class="empty">'+(term?'No projects found.':'No saved projects yet.')+'<br><button>Show all projects</button></div>';$('.empty button').onclick=()=>{input.value='';only=false;switchView(0);$('#all').focus()}}
+}
+function switchView(i,focus=false){
+ view=i;document.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));render();if(focus)$('#gallery').scrollIntoView();
+}
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>switchView(i));
+$('#saved').onclick=()=>{only=!only;input.value='';switchView(0,true)};
+$('#all').onclick=()=>{only=false;input.value='';render()};
+$('#book').onclick=()=>{only=true;render()};
+input.oninput=render;
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey)&&!drawer.open&&!dialog.open){e.preventDefault();input.focus()}});
+render();
+</script><script src="hub.js?v=21"></script></body></html>
