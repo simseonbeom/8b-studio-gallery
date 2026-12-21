@@ -36,7 +36,7 @@ async function shareProject(p,btn){
  btn.timer=setTimeout(()=>{btn.innerHTML=shareLabel;btn.removeAttribute('aria-label')},1800)
 }
 const shareLabel='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg><span>'+(ko?'링크 복사':'Copy link')+'</span>';
-const measurementId='';
+const measurementId='G-59H73C8SLP';
 const enabled=/^G-[A-Z0-9]+$/.test(measurementId)&&location.protocol==='https:'&&!['localhost','127.0.0.1'].includes(location.hostname);
 let running=false;
 function ga(){window.dataLayer.push(arguments)}
