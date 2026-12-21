@@ -1,6 +1,6 @@
-:HL["/8b-studio-gallery/cosmetic-website/_next/static/chunks/3ee_2u5vklo0m.css","style"]
-:HL["/8b-studio-gallery/cosmetic-website/_next/static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/8b-studio-gallery/cosmetic-website/_next/static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/8b-studio-gallery/cosmetic-website/_next/static/media/PretendardVariable-s.p.0ztvx5mb7lxp4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cosmetic-website/_next/static/chunks/3ee_2u5vklo0m.css","style"]
+:HL["/cosmetic-website/_next/static/media/65341aea9fb91af5-s.p.1dqa_6e_ad4sj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cosmetic-website/_next/static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cosmetic-website/_next/static/media/PretendardVariable-s.p.0ztvx5mb7lxp4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
 0:{"b":"M-udOAFmzg5wyaoYG1eDB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
