@@ -1,9 +1,10 @@
 const lang=document.documentElement.lang, ko=lang==='ko';
 const route=p=>lang+(p?'-'+p.id:'')+'.html';
 const currentProject=()=>catalog.find(p=>location.pathname.endsWith('/'+route(p)));
-const baseTitle=ko?'Beomy.ai — 인터랙티브 웹 갤러리':'Beomy.ai — Interactive web gallery';
+const baseTitle=ko?'Beomy.ai | 인터랙티브 웹 디자인과 AI 프롬프트':'Beomy.ai | Interactive Web Design & AI Prompts';
+const projectTitleFor=p=>p.title+' · '+({"eclipse": ["이클립스 캔디 인터랙티브 웹", "Interactive mint showcase"], "cosmetic-website": ["스킨케어 스크롤 웹 디자인", "Skincare scroll animation"], "soft-arch": ["가구 컬러 선택 웹 디자인", "Interactive furniture design"], "akka": ["이미지 아카이브 웹 디자인", "Interactive image archive"]})[p.id][ko?0:1]+' | Beomy.ai';
 function visitProject(p){
- document.title=p.title+' | Beomy.ai';
+ document.title=projectTitleFor(p);
  history.pushState({gallery:true},'',route(p));
  measure('project_click',p);
  openDetails(p);
@@ -16,7 +17,7 @@ function leaveProject(){
 }
 function showRoute(){
  const p=currentProject();
- document.title=p?p.title+' | Beomy.ai':baseTitle;
+ document.title=p?projectTitleFor(p):baseTitle;
  if(!p){if(drawer.open)drawer.close();return}
  if(!drawer.open){
  lastCard=document.querySelector('[data-work="'+p.id+'"]');
@@ -42,7 +43,7 @@ let running=false;
 function ga(){window.dataLayer.push(arguments)}
 function measure(name,p){
  if(!running)return;
- ga('event',name,{project_id:p.id,project_name:p.title,content_group:p.type,site_language:lang,page_location:new URL(route(p),location.href).href,page_title:p.title+' | Beomy.ai'})
+ ga('event',name,{project_id:p.id,project_name:p.title,content_group:p.type,site_language:lang,page_location:new URL(route(p),location.href).href,page_title:projectTitleFor(p)})
 }
 function startAnalytics(){
  if(!enabled||running)return;
