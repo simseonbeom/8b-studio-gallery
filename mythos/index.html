@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Return of Odysseus | MYTHOS</title>
+<meta name="description" content="Step through Raphael’s School of Athens into Homer’s Odyssey. Follow Odysseus across a painted sea to Ithaca in this interactive retelling, then explore the art and myth behind it.">
+<meta property="og:title" content="The Return of Odysseus — MYTHOS"><meta property="og:description" content="A journey through Raphael’s fresco to the shores of Ithaca."><meta property="og:type" content="article"><meta name="theme-color" content="#10100f">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--paper:#fff6e2;--gold:#ecc893;--serif:Baskerville,"Times New Roman",serif;--side:5.2vw;--rule:#e5d8bc45}
+body{margin:0;background:#10100f;color:var(--paper);font:16px/1.6 "Helvetica Neue",Arial,sans-serif}
+button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;background:none;border:0;padding:0;touch-action:manipulation}
+button,.logo,.next,.tools,header,footer,dialog div,.label{display:flex;align-items:center;gap:15px}
+button,a{transition:color .25s}button:hover,a:hover{color:var(--gold)}
+svg{display:block}h1,h2,h3,p,figure{margin:0;font-weight:400}
+main{height:610vh;height:610svh}.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;display:flex;align-items:center}
+figure,figure:after,video{position:absolute;inset:0;width:100%;height:100%}figure{z-index:-1;background:#191815}video{object-fit:cover;object-position:50% 50%}
+figure:after{content:"";background:linear-gradient(90deg,rgba(10,9,7,.74),rgba(11,10,7,.43) 35%,rgba(12,10,8,.13) 68%,rgba(10,9,7,.32)),linear-gradient(0deg,rgba(7,7,6,.84),transparent 38%,transparent 67%,rgba(8,7,6,.62)),#18140924}
+header,footer,dialog div,.bar{justify-content:space-between}header,.bar{position:absolute;left:var(--side);right:var(--side)}header{top:5.3vh}.logo{font:600 23px var(--serif);letter-spacing:.18em;gap:12px}.logo svg{width:42px;height:42px;color:var(--gold)}
+#menu,.next,.tools,.label,footer button,dialog div,#close{font:500 11px/1.4 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em}
+#menu{height:44px}.chapters{margin:5vh 0 0 8vw;display:grid;text-shadow:0 2px 20px #120c0555}
+.chapters section{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .45s,visibility .35s}
+.chapters .active{opacity:1;visibility:visible;transform:none}
+.label{color:var(--gold);letter-spacing:.24em;gap:18px}.label:before{content:"";width:50px;height:1px;background:currentColor}
+h1,.chapters h2{font:400 min(7.45vw,12.4vh)/.95 var(--serif);letter-spacing:-.047em;margin:3.4vh 0 3.5vh -.035em}em{font-family:var(--serif)}.chapters em{color:var(--gold);display:block;font-weight:400;letter-spacing:-.045em}
+.story{font:400 clamp(18px,1.43vw,27px)/1.55 var(--serif);color:#f3ecdf;max-width:24em}
+.indices{position:absolute;right:var(--side);top:50%;transform:translateY(-50%);display:grid;gap:9px}
+.indices button{font:15px var(--serif);letter-spacing:.05em;justify-content:flex-end;height:43px;color:#fff9ebbc;gap:13px;text-shadow:0 1px 4px #000}.indices button:after{content:"";height:1px;width:16px;background:currentColor;transition:.4s}
+.indices button[aria-current],.indices button:hover{color:var(--gold)}.indices button[aria-current]:after{width:43px}
+.bar{bottom:5.4vh;display:flex;align-items:center}.circle{border:1px solid #ffefd797;display:grid;place-items:center;border-radius:50%;width:46px;height:46px;transition:.25s}button:hover .circle{background:#f5dfb21c;border-color:var(--gold)}
+.tools{gap:20px;letter-spacing:.1em;font-variant-numeric:tabular-nums}#counter{white-space:pre;color:#eee5d7}#play{gap:0}
+.track{position:absolute;inset:auto 0 0;height:3px;background:#fff2}.track b{display:block;background:var(--gold);width:100%;height:100%;transform:scaleX(0);transform-origin:left}
+dialog{margin:0 0 0 auto;padding:6vh 5vw;height:100%;max-height:100%;width:min(570px,100%);max-width:100%;border:0;background:#171714;color:var(--paper)}
+dialog::backdrop{background:#090805aa}body:has(dialog[open]){overflow:hidden}dialog div{margin-bottom:10vh;color:var(--gold)}dialog>button{width:100%;font:clamp(24px,2vw,35px) var(--serif);padding:24px 0;border-top:1px solid var(--rule);text-align:left}dialog em{font-size:17px;color:var(--gold);width:32px}
+article{padding:14vh 8vw;background:#141512}article>div{max-width:1250px;margin:auto;display:grid;grid-template-columns:42% 1fr;gap:8%}
+article h2{font:clamp(42px,4.7vw,88px)/1.04 var(--serif);letter-spacing:-.045em;margin:34px 0}article em{color:var(--gold)}
+article h3{font:clamp(27px,2.25vw,40px)/1.2 var(--serif);letter-spacing:-.018em}article p{color:#c6c3ba;line-height:1.85;margin:18px 0;max-width:65ch}article section+section{padding-top:40px;margin-top:40px;border-top:1px solid var(--rule)}article a{color:var(--gold);font-size:14px;text-decoration:underline;text-underline-offset:5px}article a:hover{color:white}footer{padding:40px var(--side);border-top:1px solid var(--rule)}footer .logo{font-size:18px}
+@media(max-width:850px) and (orientation:portrait){
+:root{--side:6vw}.logo{font-size:18px;gap:9px}.logo svg{width:33px;height:33px}header{top:3vh}#menu,.next,.label,.tools,footer button{font-size:10px}#menu{gap:8px}.stage{align-items:flex-end}.chapters{margin:0 var(--side) max(17svh,110px)}.label{gap:12px;letter-spacing:.18em}.label:before{width:30px}
+figure:after{background:linear-gradient(0deg,#090909f5 0%,#0a0908ad 37%,#0d0b0829 68%,#090806b5),#110e081a}
+h1,.chapters h2{font-size:min(13vw,8.4svh);margin:19px 0}.story{font-size:clamp(16px,4.4vw,22px);max-width:85vw}.story br{display:none}.indices{top:25%;gap:0}.indices button{gap:8px;font-size:13px;height:38px}.indices button:after{width:9px}.indices button[aria-current]:after{width:22px}.circle{width:39px;height:39px}.bar{bottom:4svh}.next,.tools{gap:9px;letter-spacing:.08em}.tools{font-size:9px}
+article{padding:80px 7%}article>div{display:block}article h2{margin:26px 0 55px}dialog{padding:5vh 7%}}
+@media(max-height:550px){header{top:2vh}.bar{bottom:3vh}.circle,.logo svg{width:32px;height:32px}.logo{font-size:16px}.story{font-size:15px}.story br{display:none}.chapters{margin-top:3vh}h1,.chapters h2{font-size:11vh;margin:12px 0}.indices{gap:0}.indices button{height:35px}.label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.chapters section{transition:none}}
+@media(orientation:landscape){
+.chapters section:nth-child(n+3){position:absolute;bottom:max(17vh,76px);left:var(--side);margin:0}
+.chapters section:nth-child(n+3) h2{font-size:min(5.25vw,9vh);margin:2vh 0}
+.chapters section:nth-child(n+3) em{display:inline}
+}
+@media(orientation:portrait) and (min-width:851px){.stage{align-items:flex-end}.chapters{margin-bottom:16vh}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="seal" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="22"/><path d="M4 29Q9 25 14 29T24 29T34 29T44 29M6 34Q10 31 15 34T25 34T35 34T42 34M11 39Q15 37 20 39T30 39T37 39M24 6V13M16 8L19 14M10 14L15 18M6 22L13 23M32 8L29 14M38 14L33 18M42 22L35 23"/><path fill="currentColor" d="M16 25a8 8 0 0 1 16 0z"/></g></symbol>
+</defs></svg>
+<div id="smooth-wrapper"><div id="smooth-content"><main id="top"><div class="stage">
+<header><a href="#top" class="logo"><svg><use href="#seal"/></svg>MYTHOS</a><button id="menu" aria-haspopup="dialog">Chapters <svg width="27" height="16" stroke="currentColor" stroke-width="1.5"><path d="M1 4H26M1 12H26"/></svg></button></header>
+<figure><video muted playsinline preload="auto" poster="cover.jpg" src="voyage.mp4" aria-label="The painted philosophers of Athens give way to Odysseus steering his ship through a storm toward Ithaca."></video></figure>
+<div class="chapters">
+<section class="active"><div class="label">I &nbsp; / &nbsp; The School of Athens</div><h1>The Return of <em>Odysseus</em></h1><p class="story">In a hall filled with voices, someone begins to tell<br> the story of a man who longs for home.</p></section>
+<section><div class="label">II &nbsp; / &nbsp; The Passage</div><h2>Beyond <em>the Arch</em></h2><p class="story">A salt wind stirs the folds of a robe.<br> Between the columns, we hear the sea.</p></section>
+<section><div class="label">III &nbsp; / &nbsp; The Tempest</div><h2>Against <em>the Tide</em></h2><p class="story">The sea rises higher than the bow. Odysseus<br> leans his weight into the steering oar.</p></section>
+<section><div class="label">IV &nbsp; / &nbsp; Homecoming</div><h2>At Last, <em>Ithaca</em></h2><p class="story">He knows the shape of those hills.<br> He has traced them in his sleep for years.</p></section>
+</div>
+<nav class="indices" aria-label="Jump to a chapter"><button data-i="0" aria-label="The School of Athens" aria-current="step">01</button><button data-i="1" aria-label="The Passage">02</button><button data-i="2" aria-label="The Tempest">03</button><button data-i="3" aria-label="Homecoming">04</button></nav>
+<div class="bar"><button class="next"><span class="circle"><svg width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M8 2V17M2 11L8 17L14 11"/></svg></span><span id="hint">Scroll to explore</span></button>
+<div class="tools"><span id="counter">00:00  /  00:15</span><button id="play" aria-label="Play with sound" title="Play with sound"><span class="circle"><svg width="16" height="16" fill="currentColor"><path id="icon" d="M4 1L15 8L4 15Z"/></svg></span></button></div></div>
+<div class="track"><b></b></div></div></main>
+<article id="about" itemscope itemtype="https://schema.org/Article"><div><div><span class="label">About this exhibition</span><h2 itemprop="headline">From Raphael’s<br> Athens to <br><em>Homer’s Ithaca</em></h2></div>
+<div itemprop="articleBody">
+<section><h3>Where does the painted hall lead?</h3><p>Look between the two figures at the center of Raphael’s <i>School of Athens</i>. Beyond their shoulders, a sequence of stone arches frames a small patch of sky. That opening is where this digital exhibition begins its journey into Homer’s <i>Odyssey</i>.</p>
+<p>In the fresco in the Vatican’s Room of the Segnatura, Plato points upward while Aristotle extends a hand toward the ground. We imagined a third direction for the conversation to take. What if someone in that crowd began to tell a story about the sea?</p>
+<a href="https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/stanze-di-raffaello/stanza-della-segnatura/scuola-di-atene.html" target="_blank" rel="noopener">Explore Raphael’s fresco at the Vatican Museums ↗</a></section>
+<section><h3>What does Odysseus miss?</h3><p>In the first book of the <i>Odyssey</i>, the Greek hero is far from Ithaca after the Trojan War. His wish is startlingly small. He wants to see smoke rising from his homeland. From a ship at sea, that thin thread would tell him there are people tending fires on the island.</p><p>For Odysseus, those distant homes include his own, where his wife Penelope and their son Telemachus have spent years waiting for him. The Greeks had a word for the journey back, <i>nostos</i>. It gives the story its destination and its deepest question. What will be waiting when he gets there?</p>
+<a href="https://classics.mit.edu/Homer/odyssey.1.i.html" target="_blank" rel="noopener">Read Book I of the Odyssey in English ↗</a></section>
+<section><h3>Moving through the fresco</h3><p>MYTHOS condenses the long voyage into a single storm. The passage from the philosophers to the ship is an imagined scene created for this exhibition using Muse Video 2.0. Scroll back from the island to the hall and watch the curves of the waves give way to the arches above the philosophers.</p></section>
+</div></div></article>
+<footer><a class="logo" href="#top">MYTHOS</a><button data-i="0">Back to top ↑</button></footer>
+</div></div><dialog aria-label="Chapters"><div>Chapters<button id="close">Close ✕</button></div>
+<button data-i="0"><em>01</em>The School of Athens</button><button data-i="1"><em>02</em>The Passage</button><button data-i="2"><em>03</em>The Tempest</button><button data-i="3"><em>04</em>Homecoming</button><button data-i="4"><em>＋</em>About the exhibition</button></dialog>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/ScrollSmoother.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],v=$('video'),dialog=$('dialog'),steps=all('.chapters section'),indices=all('.indices button'),times=[0,5.1,10.2,14.2];
+let smoother=null;
+const stage=$('.stage'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let chapter=0,playing=false,frame=0,target=0,position=0,range=0,ownY=-100;
+const portrait=matchMedia('(orientation:portrait)');
+function draw(t){
+ const x=[[0,50],[7,50],[8.5,32],[9.5,36],[10.5,34],[11.6,30],[13,47],[15,50]];
+ const k=Math.max(1,x.findIndex(p=>p[0]>=t)),[a,b]=x[k-1],[c,d]=x[k];
+ v.style.objectPosition=(portrait.matches?b+(d-b)*((t-a)/(c-a)):50)+'% 50%';
+
+ const i=t<3.1?0:t<8?1:t<12.1?2:3;
+ if(chapter!==i){
+ steps[chapter].classList.remove('active');indices[chapter].removeAttribute('aria-current');
+ chapter=i;steps[i].classList.add('active');indices[i].setAttribute('aria-current','step');
+ $('#hint').textContent=['Scroll to explore','Into the storm','To Ithaca','About the story'][i]
+ }
+ $('.track b').style.transform='scaleX('+t/15+')';
+ $('#counter').textContent='00:'+String(t>=14.95?15:Math.floor(t)).padStart(2,'0')+'  /  00:15'
+}
+function tick(){
+ frame=0;
+ if(playing){
+ position=target=v.currentTime;ownY=Math.round(range*position/15);scrollTo(0,ownY);draw(position);frame=requestAnimationFrame(tick);return
+ }
+ position=target;
+ if(Math.abs(target-position)<.012)position=target;
+ if(v.readyState>=1&&!v.seeking&&Math.abs(v.currentTime-position)>.015)v.currentTime=Math.min(14.97,position);
+ draw(position);if(position!==target)frame=requestAnimationFrame(tick)
+}
+function request(){if(!frame)frame=requestAnimationFrame(tick)}
+function sync(){
+ if(!range)return;
+ const y=Math.max(0,Math.min(range,smoother?smoother.scrollTop():scrollY));
+ if(smoother)stage.style.transform='translate3d(0,'+y+'px,0)';
+ if(!playing){target=15*y/range;request()}
+}
+function resize(){range=$('main').offsetHeight-$('.stage').offsetHeight;sync()}
+function setPlay(text){const el=document.getElementById("play");el.title=text;el.setAttribute("aria-label",text)}
+function stop(){playing=false;v.pause();v.muted=true;setPlay('Play with sound');$('#icon').setAttribute('d','M4 1L15 8L4 15Z');sync()}
+addEventListener('scroll',()=>{if(playing&&Math.abs(scrollY-ownY)<2)return;if(playing)stop();if(!smoother)sync()},{passive:true});
+addEventListener('resize',resize);v.onloadedmetadata=sync;v.onseeked=()=>{if(!playing&&Math.abs(v.currentTime-Math.min(14.97,target))>.02)request()};
+v.onended=()=>{scrollTo(0,range);stop()};
+$('#play').onclick=async()=>{
+ if(playing)return stop();
+ if(v.currentTime>14.7)v.currentTime=0;
+ playing=true;ownY=scrollY;v.muted=false;setPlay('Pause');$('#icon').setAttribute('d','M3 2H7V14H3ZM10 2H14V14H10Z');
+ try{await v.play();request()}catch{stop()}
+};
+function go(i){if(playing)stop();if(dialog.open)dialog.close();const y=i===4?$('main').offsetHeight:range*times[i]/15;scrollTo({top:y,behavior:smoother||reduced.matches?'instant':'smooth'})}
+$('#menu').onclick=()=>{if(playing)stop();dialog.showModal()};$('#close').onclick=()=>dialog.close();
+all('[data-i]').forEach(el=>el.onclick=()=>go(+el.dataset.i));$('.next').onclick=()=>go(chapter+1);resize();
+if(!reduced.matches && window.gsap && window.ScrollTrigger && window.ScrollSmoother){
+ gsap.registerPlugin(ScrollTrigger,ScrollSmoother);
+ stage.style.position='relative';
+ smoother=ScrollSmoother.create({wrapper:'#smooth-wrapper',content:'#smooth-content',smooth:0.85,smoothTouch:0.28,effects:false,onUpdate:sync,onStop:sync});
+ ScrollTrigger.addEventListener('refresh',resize);
+ resize();
+}
+all('a[href="#top"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(0)});
+</script></body></html>

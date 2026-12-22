@@ -1,5 +1,51 @@
 window.catalog = [
   {
+    "id": "mythos",
+    "title": "MYTHOS",
+    "type": "Cinematic Scroll",
+    "intro": "라파엘로의 〈아테네 학당〉에서 두 철학자 사이를 지나 거친 바다로 들어갑니다. 스크롤로 오디세우스의 배를 고향 이타카까지 이끌어 보세요.",
+    "tags": [
+      "오디세우스",
+      "스크롤 영상",
+      "프레스코화",
+      "Muse Video 2.0",
+      "GSAP ScrollSmoother"
+    ],
+    "prompt": "Create MYTHOS, an English interactive exhibition titled The Return of Odysseus. Build a single responsive page with HTML, CSS and JavaScript. Make the viewer travel through Raphael’s School of Athens and into Homer’s Odyssey by scrolling.\n\nREFERENCE MATERIAL\nOpening screen — https://beomy.ai/assets/mythos.jpg\nSource painting — https://beomy.ai/assets/mythos-raphael.png\nBeyond the arch — https://beomy.ai/assets/mythos-arch.jpg\nThe tempest — https://beomy.ai/assets/mythos-storm.jpg\nIthaca — https://beomy.ai/assets/mythos-ithaca.jpg\nScroll preview — https://beomy.ai/assets/mythos.mp4\nFull widescreen film — https://beomy.ai/mythos/voyage.mp4\n\nUse the supplied film for the website. For a new film, use the source painting alone as the image reference in Higgsfield Muse Video 2.0, 16:9, 15 seconds, with the original generation prompt below.\n\nMUSE VIDEO 2.0 PROMPT\n\nA 15-second widescreen moving fresco. Every frame looks unmistakably like the attached Raphael School of Athens wall painting, even the last. One continuous painted world. Animate the fresco itself. Never turn into filmed reality. Imagine Raphael painted the Odyssey on the adjoining wall in 1510. The same fine dark umber drawing, delicate tempera-like hatching, pastel ochre and faded lapis, pale pink flesh, warm limestone ground, matte granular dry plaster visible on everything. Broad simple painted folds, idealized classical proportions, flat diffuse shadow. \n0–4 seconds: Begin with the supplied fresco exactly, extending the architecture and clusters of robed philosophers outward on both sides to fill 16:9. Central Plato and Aristotle gesture as people converse. Track forward into the painted perspective between them.\n4–8: Glide under the painted arches, the last arch frames a painted ancient Greek vessel. Press through the arch until the seascape fills the frame. The sea is a decorative pattern of curling blue-green brushstrokes with scalloped ivory outlines, stylized spirals of foam like a Renaissance maritime fresco. The waves rise in rhythmic bands, the painted ship pitches.\n8–12: Show Odysseus clearly in the middle of the frame aboard the ship, medium wide tableau. Draw him exactly like the bearded painted philosophers at the beginning, antique rose drapery and ochre tunic, simplified facial features, bare arms, in profile. He leans with both hands against the long steering oar as a great curling painted wave rises. Keep him a small full length figure within a painted composition. \n12–15: The wave subsides, reveal a miniature rocky Ithaca with cypresses and little ochre houses in the center distance under a flat golden sky. Hold a wide fresco tableau with ship and island. \nStrictly traditional painted animation throughout. No photographic detail, no real water, spray simulation, lens effects, glossy highlights, live actors, facial closeups, 3D rendering, writing, borders or cuts. Audio of crowd murmuring receding into wind, creaking wood, waves and a quiet lyre.\n\nWEBSITE IMPLEMENTATION\n\nUse the video as a full-viewport background with object-fit cover. Darken the left and bottom edges with translucent gradients. Place an ivory MYTHOS wordmark with a gold sun and waves at top left and a Chapters menu at top right. Use a large Baskerville heading with the second line in warm gold italics. Pair it with a small uppercase chapter label, a thin rule and two lines of narrative. Keep the center of the painting visible.\n\nDrive the film from GSAP ScrollSmoother and ScrollTrigger using about 510 viewport heights of scroll distance within a 610svh section. Smooth for 0.85 seconds on desktop and 0.28 on touch. Respect reduced motion. Map the visible scroll position to the 15-second timeline in both directions. Encode with frequent keyframes for seeking. For portrait displays, shift the crop from center toward the helmsman, then back to the island.\n\nI. The School of Athens, 0–3.1s. The Return of Odysseus. Begin with a story told among the scholars.\nII. The Passage, 3.1–8s. Beyond the Arch. Let the sound of the sea replace the voices.\nIII. The Tempest, 8–12.1s. Against the Tide. Place the title low so the viewer sees Odysseus steering.\nIV. Homecoming, 12.1–15s. At Last, Ithaca. Hold on the hills he remembers.\n\nInclude four numbered chapter links at right, a scroll cue, timecode, play/pause with sound, and a thin progress bar. Scrolling should interrupt playback. After the last frame, release the film and show a dark, readable HTML essay about Raphael’s composition, the idea of homecoming in the Odyssey, and this imagined passage between them. Include links to the Vatican Museums and Book I of the Odyssey, accessible navigation and a back-to-top control.",
+    "preview": "assets/mythos.mp4",
+    "poster": "assets/mythos.jpg",
+    "kit": "assets/mythos.zip",
+    "demo": "mythos/",
+    "shots": [],
+    "refs": [
+      [
+        "assets/mythos.jpg",
+        "첫 화면",
+        "첫 장면의 영문 제목과 어두운 그라데이션"
+      ],
+      [
+        "assets/mythos-raphael.png",
+        "원화 자료",
+        "라파엘로의 〈아테네 학당〉 일부. Muse 2에 사용한 유일한 참조 이미지입니다."
+      ],
+      [
+        "assets/mythos-arch.jpg",
+        "아치 너머",
+        "아치 안에 나타나는 배와 바다"
+      ],
+      [
+        "assets/mythos-storm.jpg",
+        "폭풍",
+        "붓선으로 그린 파도와 키를 잡은 오디세우스"
+      ],
+      [
+        "assets/mythos-ithaca.jpg",
+        "이타카",
+        "폭풍이 걷히고 드러난 고향"
+      ]
+    ]
+  },
+  {
     "id": "discourse",
     "title": "Discourse",
     "type": "Cinematic Scroll",
