@@ -2,7 +2,7 @@ const lang=document.documentElement.lang, ko=lang==='ko';
 const route=p=>lang+(p?'-'+p.id:'')+'.html';
 const currentProject=()=>catalog.find(p=>location.pathname.endsWith('/'+route(p)));
 const baseTitle=ko?'Beomy.ai | 인터랙티브 웹 디자인과 AI 프롬프트':'Beomy.ai | Interactive Web Design & AI Prompts';
-const projectTitleFor=p=>p.title+' · '+({"eclipse": ["이클립스 캔디 인터랙티브 웹", "Interactive mint showcase"], "cosmetic-website": ["스킨케어 스크롤 웹 디자인", "Skincare scroll animation"], "soft-arch": ["가구 컬러 선택 웹 디자인", "Interactive furniture design"], "akka": ["이미지 아카이브 웹 디자인", "Interactive image archive"]})[p.id][ko?0:1]+' | Beomy.ai';
+const projectTitleFor=p=>p.title+' · '+({"discourse": ["유화가 방송이 되는 시네마틱 스크롤 웹", "Cinematic scroll film website"], "eclipse": ["이클립스 캔디 인터랙티브 웹", "Interactive mint showcase"], "cosmetic-website": ["스킨케어 스크롤 웹 디자인", "Skincare scroll animation"], "soft-arch": ["가구 컬러 선택 웹 디자인", "Interactive furniture design"], "akka": ["이미지 아카이브 웹 디자인", "Interactive image archive"]})[p.id][ko?0:1]+' | Beomy.ai';
 function visitProject(p){
  document.title=projectTitleFor(p);
  history.pushState({gallery:true},'',route(p));
