@@ -1,5 +1,51 @@
 window.catalog = [
   {
+    "id": "house-tour",
+    "title": "House Tour",
+    "type": "Virtual Tour",
+    "intro": "스크롤하면 이층집 안으로 걸어 들어갑니다. 조명과 문을 직접 켜고 열어 보고, 같은 집을 평면도로도 볼 수 있습니다.",
+    "tags": [
+      "3D 투어",
+      "주택",
+      "Three.js",
+      "평면도",
+      "스크롤"
+    ],
+    "prompt": "Build House Tour, a two-story house that people walk through by scrolling. Visitors switch lights, open doors and flip to a floor plan that always matches the 3D view. It must look like a photographed home in late afternoon sun, not like a 3D viewer. Use three.js with plain HTML, CSS and JavaScript, no bundler. Write the interface in Korean.\n\nVisual references\nOpen these links before coding. Match the warm light, the materials and the camera height. Download the media into the project.\n\nExterior — https://beomy.ai/assets/house-tour.jpg\nLiving room — https://beomy.ai/assets/house-tour-living.jpg\nGarage — https://beomy.ai/assets/house-tour-cars.jpg\nEvening — https://beomy.ai/assets/house-tour-evening.jpg\nFloor plan — https://beomy.ai/assets/house-tour-plan.jpg\nWalkthrough — https://beomy.ai/assets/house-tour.mp4\n\nIf the URLs are inaccessible, look for matching filenames in the supplied files. To make your own house, start from a floor plan that you have the right to use. List every dimension you had to guess.\n\nSTEP 1. One source of truth\nPut rooms, walls, windows, doors, lights and furniture positions in a single data file, in feet. The 3D model, the floor plan, collision checks and the camera path all read from it. Keep door and light states in one store, so a switch pressed in either view changes both.\n\nSTEP 2. Model it with real edges\nGenerate the geometry in code. Bevel edges that catch light, sink dark gaps behind cabinet fronts and give sofas, duvets and curtains soft curves. Lay fireplace stones in mixed sizes. Add a wicker pendant, a stone island, books, vases and plants. Model the cars from their own profiles, without logos.\n\nSTEP 3. Write the materials as shaders\nCreate oak planks, linen, plaster, marble, carpet, shingles, siding, stone and brushed steel procedurally at real scale. Vary color and roughness from board to board. Keep white walls below 85 percent reflectance and saturation low.\n\nSTEP 4. Bake the light, but keep it switchable\nWrite a small offline path tracer in Node. For every vertex, store sky light, sun bounce and each lamp separately, and note which door the light passes through. The page adds these layers again whenever a lamp, a door or the sun changes. Draw direct sun with a real-time shadow map so window bars fall across the floor. Move samples that are buried inside furniture out to the surface, or dark blotches appear.\n\nSTEP 5. Render it like a photo\nAdd a box-projected reflection probe for the current room with a crossfade between rooms, and a mirrored render for polished floors. Render in HDR with multisampling, then apply automatic exposure, light bloom, AgX tone mapping, a soft vignette and fine grain. Smooth bright window edges, but leave foliage out of that filter or leaves smear.\n\nSTEP 6. Grow the garden\nBuild trees by branching from trunk to limb to twig, then attach small cards of drawn leaves. Shade them by depth inside the crown and let light through from behind. Draw grass blades only near the camera and wrap them as it moves. Project tree shadows onto the lawn as one texture. Skip trees outside the view and thin the leaves in reflections.\n\nSTEP 7. Direct the scroll\nFollow one continuous path: exterior, garage, foyer, study, bedroom, patio, living room, kitchen, garage, dining room, stairs, loft, bedrooms and a last look from the balcony. Never pass through a wall. Stop at a closed door and offer a button that opens it. Jump between rooms with a short fade. Let visitors drag to look around. Show the room name, its size and its switches at the bottom.\n\nSTEP 8. Finish\nAdd a sun switch that turns afternoon into evening. In the plan, tapping a room toggles its light and tapping a door opens it. Test at 1440 by 810 and 375 by 812 with a mouse, a keyboard and touch. Keep visible focus and labels for screen readers, and respect reduced motion. Lower the resolution on slow devices. Show true loading progress and a clear message on failure. Deliver a runnable project with setup instructions, and serve it over HTTP because the files cannot be loaded from disk.",
+    "preview": "assets/house-tour.mp4",
+    "poster": "assets/house-tour.jpg",
+    "kit": "assets/house-tour.zip",
+    "demo": "house-tour/",
+    "shots": [],
+    "refs": [
+      [
+        "assets/house-tour.jpg",
+        "집 밖",
+        "오후 햇빛이 드는 집 정면"
+      ],
+      [
+        "assets/house-tour-living.jpg",
+        "거실",
+        "돌 벽난로와 이층 높이의 창"
+      ],
+      [
+        "assets/house-tour-cars.jpg",
+        "차고",
+        "각진 스테인리스 픽업과 전기 세단"
+      ],
+      [
+        "assets/house-tour-evening.jpg",
+        "저녁",
+        "햇빛을 끄고 실내 조명만 켠 모습"
+      ],
+      [
+        "assets/house-tour-plan.jpg",
+        "평면도",
+        "조명과 문이 3D와 함께 바뀌는 평면도"
+      ]
+    ]
+  },
+  {
     "id": "rabbit-rest",
     "title": "Rabbit Rest Cafe",
     "type": "Virtual Store",

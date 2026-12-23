@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>House Tour · 도면으로 지은 3D 주택 투어 (이전 버전)</title><link rel="canonical" href="https://beomy.ai/house-tour/"><meta name="description" content="스크롤하면 이층집 안으로 걸어 들어갑니다. 조명과 문을 직접 켜고 열어 보고, 같은 집을 평면도로도 볼 수 있습니다."><meta property="og:title" content="House Tour · 도면으로 지은 3D 주택 투어 (이전 버전)"><meta property="og:type" content="website"><meta property="og:url" content="https://beomy.ai/house-tour/v1/"><meta property="og:description" content="스크롤하면 이층집 안으로 걸어 들어갑니다. 조명과 문을 직접 켜고 열어 보고, 같은 집을 평면도로도 볼 수 있습니다."><meta property="og:image" content="https://beomy.ai/assets/house-tour.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1a1f2a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l6-5 6 5v6H2z' fill='%23ffcf87'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="track"></div>
+<canvas id="gl" aria-label="3D 집 투어 화면"></canvas><div class="shade" aria-hidden="true"></div>
+<section id="plan" aria-label="평면도" inert><svg id="svg"></svg><div class="ptools"><div class="seg"><button type="button" data-floor="1" aria-pressed="true">1층</button><button type="button" data-floor="2" aria-pressed="false">2층</button></div><div class="seg"><button type="button" id="zout" aria-label="축소">−</button><button type="button" id="zfit">전체</button><button type="button" id="zin" aria-label="확대">+</button></div></div><p class="phelp">방을 누르면 조명이, 노란 문을 누르면 문이 바뀝니다</p></section>
+<header><div class="brand"><b>하우스 투어</b><span>TWO-STORY RESIDENCE · 4,668 SF</span></div>
+<a id="ver" href="../" aria-label="최신 버전 보기">최신<i style="font-style:normal;white-space:pre"> 버전</i></a>
+<div class="seg modes"><button type="button" data-mode="3d" aria-pressed="true">3D 투어</button><button type="button" data-mode="plan" aria-pressed="false">평면도</button></div>
+<button type="button" id="open" aria-expanded="false" aria-controls="panel">조명 · 문</button></header>
+<main id="cap" aria-live="polite"><span class="en"></span><h2></h2><p></p><span class="dim"></span><div id="end" hidden><button type="button" id="e-ctl">조명 · 문 제어</button><button type="button" id="e-plan">평면도로 보기</button><button type="button" id="e-top">처음으로</button></div></main>
+<nav id="rail" aria-label="장면 이동"></nav>
+<div id="dock"><span id="where"></span><div id="quick"></div></div>
+<div id="gate" role="status"><span></span><button type="button">열고 지나가기</button></div>
+<div id="hint">스크롤해서 집으로 들어가기</div><div id="tip" hidden></div><div id="toast" role="status"></div><div id="bar"></div><div id="cut"></div>
+<aside id="panel" aria-label="집 제어판" inert>
+<div class="ptop"><div role="tablist"><button type="button" role="tab" id="tab-lights" aria-selected="true">조명</button><button type="button" role="tab" id="tab-doors" aria-selected="false">문</button><button type="button" role="tab" id="tab-go" aria-selected="false">이동</button></div><button type="button" id="close" aria-label="제어판 닫기">✕</button></div>
+<div class="pbody"><div id="p-lights"><div class="all"><span id="c-l"></span><button type="button" data-all="lon">전체 켜기</button><button type="button" data-all="loff">전체 끄기</button></div><div id="l-lights"></div></div>
+<div id="p-doors" hidden><div class="all"><span id="c-d"></span><button type="button" data-all="don">전체 열기</button><button type="button" data-all="doff">전체 닫기</button></div><div id="auto"></div><div id="l-doors"></div></div>
+<div id="p-go" hidden></div></div></aside>
+<div id="load"><b>하우스 투어</b><p>도면을 세우는 중</p><div><i></i></div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
