@@ -1,5 +1,51 @@
 window.catalog = [
   {
+    "id": "rabbit-rest",
+    "title": "Rabbit Rest Cafe",
+    "type": "Virtual Store",
+    "intro": "문을 열고 들어가 카페를 걸어 다녀 보세요. 메뉴를 고르고, 조명을 켜고, 숨은 토끼 다섯 마리를 찾을 수 있습니다.",
+    "tags": [
+      "3D 매장",
+      "카페",
+      "Three.js",
+      "Blender",
+      "가상 투어"
+    ],
+    "prompt": "Build Rabbit Rest Cafe, a small Japanese-style cafe that people can walk through in the browser. It is a promotional 3D shop: visitors open the sliding door, stroll around, tap things, order from the menu and hunt for hidden rabbits. It must look like a photographed room, not like a game. Use three.js with plain HTML, CSS and JavaScript, and Blender for the lighting. Write the interface in Korean.\n\nVisual references\nOpen these links before coding. Match the materials, the warm evening light and the camera height. Download the media into the project.\n\nEvening storefront — https://beomy.ai/assets/rabbit-rest.jpg\nCounter — https://beomy.ai/assets/rabbit-rest-counter.jpg\nDisplay case — https://beomy.ai/assets/rabbit-rest-case.jpg\nSeating — https://beomy.ai/assets/rabbit-rest-seat.jpg\nDaylight storefront — https://beomy.ai/assets/rabbit-rest-day.jpg\nWalkthrough — https://beomy.ai/assets/rabbit-rest.mp4\n\nIf the URLs are inaccessible, look for matching filenames in the supplied files. To make your own shop, start from one photo of a storefront that you have the right to use, and replace the name, the logo and the characters with your own.\n\nSTEP 1. Plan the shop in meters\nStorefront about 9.6 m wide with a deep wooden canopy, a vertical slat band and a sign. Below it: a plaster wall with a round lit sign and bamboo, a two-panel sliding door behind a short split curtain, a vertical sign, a wide window with slats, a bench, a floor lamp and a potted tree. Inside: an L-shaped counter with a rounded corner and wooden slats, a glass display case, an espresso machine, open shelves, a framed menu, a wall bench with tables and chairs, two paper pendant lamps, a record player and a shelf of goods. Eye height is 1.55 m.\n\nSTEP 2. Model it with real edges\nBevel every edge that can catch light, 2 to 6 mm on furniture. Give the curtain, the cushions and the paper lamps real folds and sag. Nothing should be a bare box. Use scanned CC0 models from Poly Haven for croissants, cakes, plants, vases, a cutting board and a boulder. Repeat them with small changes in rotation and scale.\n\nSTEP 3. Dress it in photographed materials\nUse CC0 photo textures at real scale with normal and roughness maps: light oak, walnut, fine plaster, pale stone, granite, floor planks, paving, asphalt, linen and boucle. Run the grain along the length of every board and shift it from board to board. Keep white surfaces below 80 percent reflectance and keep the saturation low.\n\nSTEP 4. Bake the light in Blender Cycles\nDo not light the scene in real time. Unwrap it into two 4K atlases, one for the building and one for the furniture, and store the light for small organic objects per vertex. Bake diffuse light without color in three separate sets: evening, pendant lamps only, and day. Then the page can add them together, so lamps switch on and off and evening fades into day. Evening uses warm downlights, a light strip under the counter, lit signs and a dim blue sky. Day uses low sun through the window with leaf shadows. Denoise the maps, then fill the empty texels around each island. Any face thinner than a texel must read the light of the wide face next to it, or black specks appear on rounded edges.\n\nSTEP 5. Render it in three.js\nMultiply the baked light with the photo materials in the standard physical material. Add reflections from two environment probes, one box-projected inside the room and one outside, so glass, steel and stone mirror their surroundings. Use AgX tone mapping, different exposure inside and outside with a slow adaptation at the door, very light bloom, a soft vignette and fine grain. Place a real street photo behind the window. Store the geometry in compact integers, show true loading progress and serve smaller light maps to phones.\n\nSTEP 6. Let people explore\nWalk with WASD, the arrow keys, a click on the floor or a thumb stick on phones, and drag to look. Add a floor plan and shortcuts for the storefront, counter, display case, menu, seats and goods. Use collision and path finding so nobody walks through furniture. Mark things that react with a small white dot. The door slides open with a chime, lamps switch, the espresso machine pours, the record player plays music, chairs let you sit, desserts open their card and the clerk serves the finished order on a tray. Hide five small porcelain rabbits and show a coupon when all are found. Offer an evening and day switch.\n\nSTEP 7. Finish\nKeep the shop name, menu, prices, opening hours and coupon in one block at the top of the script and label sample content clearly. Orders are a demo without payment. Test at 1440 by 810 and 375 by 812 with a mouse, a keyboard and touch. Keep visible focus and labels for screen readers, and respect reduced motion. Aim for less than 10 ms per frame on a laptop. Show a clear message if WebGL is unavailable. Deliver a runnable project with setup instructions, and serve it over HTTP because the files cannot be loaded from disk.",
+    "preview": "assets/rabbit-rest.mp4",
+    "poster": "assets/rabbit-rest.jpg",
+    "kit": "assets/rabbit-rest.zip",
+    "demo": "rabbit-rest/",
+    "shots": [],
+    "refs": [
+      [
+        "assets/rabbit-rest.jpg",
+        "첫 화면",
+        "저녁 조명이 켜진 매장 외관"
+      ],
+      [
+        "assets/rabbit-rest-counter.jpg",
+        "카운터",
+        "둥근 목재 카운터와 커피머신"
+      ],
+      [
+        "assets/rabbit-rest-case.jpg",
+        "쇼케이스",
+        "스캔 모델로 만든 빵과 봉제 토끼 점원"
+      ],
+      [
+        "assets/rabbit-rest-seat.jpg",
+        "좌석",
+        "벽 쪽 긴 의자와 종이 조명"
+      ],
+      [
+        "assets/rabbit-rest-day.jpg",
+        "낮 풍경",
+        "낮 조명으로 바꾼 매장 외관"
+      ]
+    ]
+  },
+  {
     "id": "mythos",
     "title": "MYTHOS",
     "type": "Cinematic Scroll",
