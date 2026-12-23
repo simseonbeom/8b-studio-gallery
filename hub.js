@@ -96,4 +96,4 @@ document.addEventListener('click',e=>{
 document.querySelector('footer').insertAdjacentHTML('beforeend','<button class="privacy">'+privacyLabel+'</button>');
 window.addEventListener('storage',e=>{if(e.key==='beomy-analytics')location.reload()});
 if(getPref('analytics')!=='no')startAnalytics();
-showRoute();placeNotice();
+showRoute();
