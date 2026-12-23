@@ -170,3 +170,5 @@ header .logo,footer strong{word-spacing:0;letter-spacing:-.055em}
 .pinframe{container-type:inline-size;position:relative;height:0;padding-bottom:178%;overflow:hidden;border-radius:16px;background:#8881}
 .pinframe iframe{position:absolute;left:0;top:0;width:236px;height:560px;border:0;transform-origin:0 0;transform:scale(tan(atan2(100cqw,236px)))}
 .pin:first-child .pinframe{padding-bottom:120%}
+.pin .pinframe:has(iframe[src*="1099652434081570968"]){padding-bottom:178%}
+.pin .pinframe:has(iframe:is([src*="766315692829771961"],[src*="304907837300982216"])){padding-bottom:97%}
