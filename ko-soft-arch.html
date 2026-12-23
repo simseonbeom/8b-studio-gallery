@@ -11,7 +11,7 @@
 <meta name="twitter:description" content="둥근 라운지 체어와 글자가 서로 다른 깊이에서 움직입니다. 소재를 가까이 보고 색상을 바꿔보세요. 영문 제작 프롬프트와 참고 이미지를 제공합니다.">
 <meta name="twitter:image" content="https://beomy.ai/assets/soft-arch.jpg">
 <meta name="description" content="둥근 라운지 체어와 글자가 서로 다른 깊이에서 움직입니다. 소재를 가까이 보고 색상을 바꿔보세요. 영문 제작 프롬프트와 참고 이미지를 제공합니다.">
-<link rel="stylesheet" href="studio.css?v=19"><link rel="alternate" hreflang="en" href="https://beomy.ai/en-soft-arch.html"><link rel="alternate" hreflang="ko" href="https://beomy.ai/ko-soft-arch.html">
+<link rel="stylesheet" href="studio.css?v=20"><link rel="alternate" hreflang="en" href="https://beomy.ai/en-soft-arch.html"><link rel="alternate" hreflang="ko" href="https://beomy.ai/ko-soft-arch.html">
 <script>
 function getPref(key){try{return localStorage.getItem('beomy-'+key)}catch{return null}}
 function setPref(key,val){try{localStorage.setItem('beomy-'+key,val)}catch{}}
@@ -32,7 +32,7 @@ document.documentElement.dataset.theme=getPref('theme')||(darkPref.matches?'dark
 <div role="status" id="results" class="sr"></div><section aria-label="갤러리" id="cards"><article><h2>Soft Arch · 가구 컬러 선택 웹 디자인 | Beomy.ai</h2><p>둥근 라운지 체어와 글자가 서로 다른 깊이에서 움직입니다. 소재를 가까이 보고 색상을 바꿔보세요. 영문 제작 프롬프트와 참고 이미지를 제공합니다.</p></article><a class="tile" href="ko-rabbit-rest.html"><span class="cover"><img src="assets/rabbit-rest.jpg" alt="걸어 들어가는 3D 카페 매장"></span><span class="caption">Rabbit Rest Cafe</span></a><a class="tile" href="ko-mythos.html"><span class="cover"><img src="assets/mythos.jpg" alt="오디세우스의 귀향 · 스크롤로 보는 프레스코화"></span><span class="caption">MYTHOS</span></a><a class="tile" href="ko-discourse.html"><span class="cover"><img src="assets/discourse.jpg" alt="유화가 방송이 되는 시네마틱 스크롤 웹"></span><span class="caption">Discourse</span></a><a class="tile" href="ko-eclipse.html"><span class="cover"><img src="assets/Flavor-Pop.jpg" alt="이클립스 캔디 인터랙티브 웹"></span><span class="caption">Eclipse Flavor Pop</span></a><a class="tile" href="ko-cosmetic-website.html"><span class="cover"><img src="assets/cosmetic-website.jpg" alt="스킨케어 스크롤 웹 디자인"></span><span class="caption">PLAIN</span></a><a class="tile" href="ko-soft-arch.html"><span class="cover"><img src="assets/soft-arch.jpg" alt="가구 컬러 선택 웹 디자인"></span><span class="caption">Soft Arch</span></a><a class="tile" href="ko-akka.html"><span class="cover"><img src="assets/akka.jpg" alt="이미지 아카이브 웹 디자인"></span><span class="caption">akka.zip</span></a></section>
 <footer><strong><span>Beomy</span>.ai</strong><span>개인 콘셉트 작업 · 각 브랜드의 상표와 이미지는 해당 권리자에게 귀속됩니다.</span></footer></main>
 <dialog aria-labelledby="otherTitle"><div class="modalbar"><strong id="otherTitle"></strong><a target="_blank" rel="noopener"></a><button class="close" aria-label="닫기"></button></div><div id="content"></div></dialog><dialog id="details" aria-labelledby="projectTitle"></dialog><div role="status" class="toast"></div>
-<script src="catalog.js?v=24"></script>
+<script src="catalog.js?v=25"></script>
 <script>
 const $=s=>document.querySelector(s),dialog=$('dialog'),paths={copy:'M9 9h11v12H9z M15 6V3H4v12h2',bookmark:'M5 3h14v18l-7-5-7 5Z',guide:'M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1ZM12 5v15',up:'M5 19 19 5M6 5h13v13',down:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',x:'M5 5l14 14M5 19 19 5',image:'M3 4h18v16H3z M3 16l6-6 5 6 3-3 4 4M16 8h.1',play:'M6 4v16l14-8Z',expand:'M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7',check:'M4 12l5 5 11-11'};
 const icon=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[n]+'"/></svg>';
@@ -51,6 +51,7 @@ async function copyPrompt(p,btn){
  if(!ok){if(dialog.open){const a=document.createElement('textarea');a.value=p.prompt;dialog.querySelector('#content').replaceChildren(a);a.style='width:100%;height:70vh';a.select();return}modal('전체 선택 후 복사하세요','','<div class="body"><textarea readonly aria-label="제작 프롬프트"></textarea></div>');$('textarea').value=p.prompt;$('textarea').select();return}
  measure('prompt_copy',p);btn.innerHTML=icon('check')+'복사 완료';clearTimeout(btn.timer);btn.timer=setTimeout(()=>btn.innerHTML=icon('copy')+'프롬프트 복사',2100)
 }
+const pinId=u=>(u.match(/pinterest\.com\/pin\/(\d+)/)||[])[1];
 const imageUrl=id=>id.includes('.')?id:'assets/'+id+'.png';
 const drawer=$('#details');
 const baseURL=new URL('./',document.baseURI).href;
@@ -70,7 +71,7 @@ function card(p){
  el.className='tile';
 
  el.setAttribute('aria-haspopup','dialog');
- el.innerHTML=view===1?`<div class="excerpt"><b>${p.title}</b><p aria-hidden="true" lang="en"></p>${icon('copy')} 영문 프롬프트 보기</div>`:`<span class="cover">${view===2?`<img src="${imageUrl(p.refs[0][0])}" alt="">`:`<video muted loop playsinline preload="none" poster="${p.poster}" data-src="${p.preview}" aria-hidden="true"></video>`}<span>${icon('play')} 체험하기</span></span><span lang="en" class="caption"><b>${p.title}</b><small>${p.type}</small></span>`;
+ el.innerHTML=view===1?`<div class="excerpt"><b>${p.title}</b><p aria-hidden="true" lang="en"></p>${icon('copy')} 영문 프롬프트 보기</div>`:`<span class="cover">${view===2?`<img src="${pinId(p.refs[0][0])?p.poster:imageUrl(p.refs[0][0])}" alt="">`:`<video muted loop playsinline preload="none" poster="${p.poster}" data-src="${p.preview}" aria-hidden="true"></video>`}<span>${icon('play')} 체험하기</span></span><span lang="en" class="caption"><b>${p.title}</b><small>${p.type}</small></span>`;
  if(view===1)el.querySelector('p').textContent=p.prompt;
  el.dataset.work=p.id;el.onclick=e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();lastCard=el;visitProject(p)};
  return el
@@ -87,7 +88,7 @@ function openDetails(p){
  <div class="files">${p.id==='eclipse'?`<a download href="${p.demo}">${icon('down')}완성본 HTML</a>`:''}<a download href="${p.kit}">${icon('down')}${p.id==='eclipse'?'제작 자료':'사이트 및 자료'} ZIP</a></div>
  <details ${view===1?'open':''}><summary>프롬프트 <small>EN</small></summary><pre lang="en" class="prompt"></pre></details>
  <details ${view===2?'open':''}><summary>레퍼런스 · ${p.refs.length}</summary>
- <div class="refs">${p.refs.map(([id,n,d])=>`<div class="ref"><button aria-label="${n} 확대"><img src="${imageUrl(id)}" alt="${n}">${icon('expand')}</button><h3>${n}</h3><p>${d}</p><a download href="${imageUrl(id)}">${icon('down')}원본 저장</a></div>`).join('')}</div></details></div>`;
+ <div class="refs">${p.refs.map(([id,n,d])=>pinId(id)?`<div class="ref pin"><div class="pinframe"><iframe src="https://assets.pinterest.com/ext/embed.html?id=${pinId(id)}" scrolling="no" title="${n} · 핀터레스트 핀" loading="lazy" allowfullscreen></iframe></div><h3>${n}</h3><p>${d}</p><a href="${id}" target="_blank" rel="noopener">${icon('up')}핀터레스트에서 보기</a></div>`:`<div class="ref"><button aria-label="${n} 확대"><img src="${imageUrl(id)}" alt="${n}">${icon('expand')}</button><h3>${n}</h3><p>${d}</p><a download href="${imageUrl(id)}">${icon('down')}원본 저장</a></div>`).join('')}</div></details></div>`;
  q('.share').onclick=e=>shareProject(p,e.currentTarget);q('.dismiss').onclick=()=>drawer.close();
  q('.prompt').textContent=p.prompt;
  q('.copy').onclick=e=>copyPrompt(p,e.currentTarget);

@@ -165,3 +165,8 @@ header .logo,footer strong{word-spacing:0;letter-spacing:-.055em}
 @media(max-width:370px){.guide{padding:0 6px}.settings>*{height:33px;min-width:33px}#locale{padding:0 5px}header .logo{font-size:18px}nav{gap:4px}.tabs button{padding-inline:4px!important}.bar .search{width:43%}#details .drawerbar strong{display:none}.drawerbar a{margin-right:auto}}
 @media(max-width:340px){.caption small{font-size:10px}.bar .search{width:100%}.control{width:100%}.control button{flex:1}}
 @media(forced-colors:active){[aria-pressed=true]{outline:2px solid Highlight}.tile .cover{border:1px solid CanvasText}}
+
+/* 핀터레스트 핀을 칸 너비에 맞춘 썸네일로 표시 */
+.pinframe{container-type:inline-size;position:relative;height:0;padding-bottom:178%;overflow:hidden;border-radius:16px;background:#8881}
+.pinframe iframe{position:absolute;left:0;top:0;width:236px;height:560px;border:0;transform-origin:0 0;transform:scale(tan(atan2(100cqw,236px)))}
+.pin:first-child .pinframe{padding-bottom:120%}
