@@ -88,6 +88,16 @@ function privacy(){
  const info=ko?'언어, 테마, 재생 설정, 북마크와 동의 여부는 이 브라우저에 저장됩니다. 거부하지 않으면 Google Analytics 4가 쿠키 식별자와 방문 페이지, 유입 경로, 기기·대략적인 지역 정보, 작품 클릭, 공유 링크 복사, 프롬프트 복사 성공을 처리합니다. 분석 쿠키의 설정 기간은 180일이며 재방문 시 갱신될 수 있습니다. 검색어와 복사한 프롬프트 본문은 분석 이벤트로 보내지 않습니다. 광고 기능은 꺼져 있습니다. 언제든 여기서 거부하면 이 브라우저의 향후 분석을 중단합니다. 사이트 호스팅은 GitHub Pages를 사용합니다.':'Language, theme, motion, bookmarks and consent are saved in this browser. Unless you decline, Google Analytics 4 processes cookie identifiers, page visits, referrers, device details, approximate location, project clicks, link copies and successful prompt copies. Analytics cookies are set for 180 days and can renew on return visits. We exclude search input and prompt text from our events and disable advertising features. Decline here at any time to stop future measurement in this browser. Hosting is provided by GitHub Pages.';
  modal(privacyLabel,'','<div class="body"><p>'+info+'</p><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google ↗</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub ↗</a></p>'+(enabled?'<p>'+choiceText+'</p><div class="choices">'+options+'</div>':'')+'</div>')
 }
+const channels=[[/(^|\.)inf\.run$|(^|\.)inflearn\.com$/,'inflearn'],[/(^|\.)youtube\.com$|(^|\.)youtu\.be$/,'youtube'],[/(^|\.)instagram\.com$/,'instagram'],[/(^|\.)threads\.(net|com)$/,'threads'],[/(^|\.)(x|twitter)\.com$/,'x']];
+document.addEventListener('click',e=>{
+ if(!running)return;
+ const a=e.target.closest('a[href]');if(!a)return;
+ let u;try{u=new URL(a.href,location.href)}catch{return}
+ if(u.protocol==='mailto:'){ga('event','contact_click',{link_url:a.href,site_language:lang});return}
+ if(u.hostname===location.hostname)return;
+ const hit=channels.find(([re])=>re.test(u.hostname));
+ ga('event',hit?'channel_click':'reference_click',{channel:hit?hit[1]:u.hostname,link_url:u.href,site_language:lang,page_location:location.href});
+},true);
 document.addEventListener('click',e=>{
  if(e.target.closest('.privacy'))privacy();
  const choice=e.target.closest('[data-choice]');
