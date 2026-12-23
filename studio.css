@@ -172,3 +172,8 @@ header .logo,footer strong{word-spacing:0;letter-spacing:-.055em}
 .pin:first-child .pinframe{padding-bottom:120%}
 .pin .pinframe:has(iframe[src*="1099652434081570968"]){padding-bottom:178%}
 .pin .pinframe:has(iframe:is([src*="766315692829771961"],[src*="304907837300982216"])){padding-bottom:97%}
+
+/* X 게시물: 게시물 전체를 줄여서 왼쪽에, 설명은 오른쪽에 표시 */
+.ref.post{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center}
+.postframe{container-type:inline-size;position:relative;height:0;padding-bottom:178%;overflow:hidden;border-radius:16px;background:#8881}
+.postframe iframe{position:absolute;left:0;top:0;width:386px;height:688px;border:0;transform-origin:0 0;transform:scale(tan(atan2(100cqw,386px)))}
