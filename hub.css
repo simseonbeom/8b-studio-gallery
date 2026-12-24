@@ -27,3 +27,12 @@ footer{flex-wrap:wrap}
 .course i{font-style:normal;font-size:12.5px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .course .arr{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .15s,opacity .15s}
 .course:hover .arr{opacity:1;transform:translate(2px,-2px);stroke:#fc610f}
+
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.cats button{min-height:36px;padding:6px 15px;border-radius:30px;border:1px solid var(--line);font-size:14px;font-weight:550;white-space:nowrap;color:inherit}
+.cats button span{margin-left:6px;color:var(--m);font-weight:400}
+.cats button:hover{border-color:#fc610f}
+.cats [aria-pressed=true]{background:#fc610f;border-color:#fc610f;color:#111}
+.cats [aria-pressed=true] span{color:#111}
+.workname{margin:0 0 8px;font-size:13px;color:var(--m)}
+@media(max-width:600px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-4.5vw;padding:3px 4.5vw}.cats button{flex:none;font-size:13px;padding:6px 13px}}

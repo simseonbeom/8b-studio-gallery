@@ -2,7 +2,12 @@ window.catalog = [
   {
     "id": "beomy-bear",
     "title": "Beomy Bear",
-    "type": "Interactive Character",
+    "name": {
+      "ko": "3D 곰 캐릭터 웹사이트",
+      "en": "3D Bear Character Website"
+    },
+    "category": "character",
+    "keywords": "북극곰 동물 마스코트 인형 마우스 커서 시선 polar bear animal mascot cursor",
     "intro": "마우스를 움직이면 비니를 쓴 곰이 고개를 돌려 따라봅니다. 스크롤하면 섹션마다 자리를 옮기고, 하늘색 화면이 밤하늘로 바뀝니다.",
     "tags": [
       "곰",
@@ -43,7 +48,12 @@ window.catalog = [
   {
     "id": "beomy-bot",
     "title": "Beomy Bot",
-    "type": "Interactive Character",
+    "name": {
+      "ko": "3D 로봇 캐릭터 웹사이트",
+      "en": "3D Robot Character Website"
+    },
+    "category": "character",
+    "keywords": "마스코트 AI 인공지능 마우스 커서 시선 mascot cursor",
     "intro": "마우스를 움직이면 로봇이 고개를 돌려 따라봅니다. 스크롤하면 섹션마다 자리를 옮기며 페이지를 안내합니다.",
     "tags": [
       "로봇",
@@ -84,7 +94,12 @@ window.catalog = [
   {
     "id": "house-tour",
     "title": "House Tour",
-    "type": "Virtual Tour",
+    "name": {
+      "ko": "3D 주택 투어 웹사이트",
+      "en": "3D House Tour Website"
+    },
+    "category": "space",
+    "keywords": "집 부동산 건축 인테리어 평면도 모델하우스 home real estate architecture interior",
     "intro": "스크롤하면 이층집 안으로 걸어 들어갑니다. 조명과 문을 직접 켜고 열어 보고, 같은 집을 평면도로도 볼 수 있습니다.",
     "tags": [
       "3D 투어",
@@ -130,7 +145,12 @@ window.catalog = [
   {
     "id": "rabbit-rest",
     "title": "Rabbit Rest Cafe",
-    "type": "Virtual Store",
+    "name": {
+      "ko": "3D 카페 매장 웹사이트",
+      "en": "3D Cafe Store Website"
+    },
+    "category": "space",
+    "keywords": "커피 토끼 가상 매장 인테리어 음식점 coffee shop rabbit restaurant",
     "intro": "문을 열고 들어가 카페를 걸어 다녀 보세요. 메뉴를 고르고, 조명을 켜고, 숨은 토끼 다섯 마리를 찾을 수 있습니다.",
     "tags": [
       "3D 매장",
@@ -171,7 +191,12 @@ window.catalog = [
   {
     "id": "mythos",
     "title": "MYTHOS",
-    "type": "Cinematic Scroll",
+    "name": {
+      "ko": "그리스 신화 스크롤 영상 웹사이트",
+      "en": "Greek Myth Scroll Film Website"
+    },
+    "category": "film",
+    "keywords": "오디세우스 아테네 학당 바다 배 명화 역사 시네마틱 odysseus fresco painting sea cinematic",
     "intro": "라파엘로의 〈아테네 학당〉에서 두 철학자 사이를 지나 거친 바다로 들어갑니다. 스크롤로 오디세우스의 배를 고향 이타카까지 이끌어 보세요.",
     "tags": [
       "오디세우스",
@@ -217,7 +242,12 @@ window.catalog = [
   {
     "id": "discourse",
     "title": "Discourse",
-    "type": "Cinematic Scroll",
+    "name": {
+      "ko": "유화 스크롤 영상 웹사이트",
+      "en": "Oil Painting Scroll Film Website"
+    },
+    "category": "film",
+    "keywords": "그림 명화 방송 스튜디오 토론 시네마틱 painting broadcast studio cinematic",
     "intro": "한 폭의 유화에서 시작해 스크롤하면 카메라가 뒤로 빠집니다. 그림인 줄 알았던 장면이 생방송 스튜디오로 드러납니다.",
     "tags": [
       "시네마틱",
@@ -265,7 +295,12 @@ window.catalog = [
     "preview": "assets/Flavor-Pop.mp4",
     "poster": "assets/Flavor-Pop.jpg",
     "title": "Eclipse Flavor Pop",
-    "type": "Product Showcase",
+    "name": {
+      "ko": "캔디 제품 소개 웹사이트",
+      "en": "Candy Product Website"
+    },
+    "category": "product",
+    "keywords": "사탕 민트 과일 식품 이클립스 음식 패키지 mint fruit food packaging",
     "intro": "틴이 열리는 순간, 과즙과 캔디가 화면 가득 퍼집니다. 스크롤하거나 제품을 눌러 세 가지 맛을 만나보세요.",
     "tags": [
       "GSAP",
@@ -306,7 +341,12 @@ window.catalog = [
   {
     "id": "cosmetic-website",
     "title": "PLAIN",
-    "type": "Beauty & Skincare",
+    "name": {
+      "ko": "스킨케어 화장품 브랜드 웹사이트",
+      "en": "Skincare Brand Website"
+    },
+    "category": "product",
+    "keywords": "뷰티 세럼 코스메틱 쇼핑몰 beauty serum cosmetics",
     "intro": "투명한 세럼 위로 흰 글자가 떠오릅니다. 스크롤하면 화면이 둥글게 줄어들고 브랜드 이야기와 제품이 이어집니다.",
     "tags": [
       "뷰티",
@@ -337,7 +377,12 @@ window.catalog = [
   {
     "id": "soft-arch",
     "title": "Soft Arch",
-    "type": "Furniture Design",
+    "name": {
+      "ko": "가구 브랜드 웹사이트",
+      "en": "Furniture Brand Website"
+    },
+    "category": "product",
+    "keywords": "의자 체어 소파 인테리어 쇼핑몰 chair sofa interior",
     "intro": "둥근 라운지 체어와 글자가 서로 다른 깊이에서 움직입니다. 소재를 가까이 보고 색상을 바꿔보세요.",
     "tags": [
       "가구",
@@ -367,7 +412,12 @@ window.catalog = [
   {
     "id": "akka",
     "title": "akka.zip",
-    "type": "Creative Tools",
+    "name": {
+      "ko": "이미지 레퍼런스 아카이브 웹사이트",
+      "en": "Image Reference Archive Website"
+    },
+    "category": "archive",
+    "keywords": "사진 갤러리 무드보드 자료실 검색 업로드 photo gallery moodboard library",
     "intro": "레퍼런스 이미지 사이를 마우스와 스크롤로 탐색해 보세요. 시작하기를 누르면 로그인 없이 아카이브 검색, 업로드, 분류 확인까지 전체 화면을 둘러볼 수 있습니다.",
     "tags": [
       "레퍼런스",
@@ -396,3 +446,32 @@ window.catalog = [
     ]
   }
 ];
+
+// 작품 추가: name에 "무엇에 대한 웹사이트"인지 쓰고, category에 아래 id 하나를 넣습니다.
+window.categories = [
+  { id: 'character', ko: '캐릭터', en: 'Characters' },
+  { id: 'space', ko: '3D 공간', en: '3D Spaces' },
+  { id: 'film', ko: '스크롤 영상', en: 'Scroll Films' },
+  { id: 'product', ko: '제품·브랜드', en: 'Products & Brands' },
+  { id: 'archive', ko: '아카이브', en: 'Archives' }
+];
+for (const p of catalog) {
+  const lang = typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'ko';
+  const c = categories.find(c => c.id === p.category);
+  p.work = p.title;
+  p.title = p.name[lang];
+  p.type = c[lang];
+  p.findTitle = [p.name.ko, p.name.en, p.work].join(' ').toLowerCase();
+  p.findMore = [c.ko, c.en, p.keywords, '홈페이지 웹디자인 homepage web design'].join(' ').toLowerCase();
+}
+// 단어를 나눠 모두 들어 있는 작품만 찾고, 제목에 맞는 작품을 먼저 보여 줍니다. 프롬프트 본문은 다른 결과가 없을 때만 찾습니다.
+window.searchWorks = (list, text) => {
+  const words = text.toLowerCase().replace(/[ㄱ-ㅎㅏ-ㅣ]/g, '').match(/[가-힣]+|[^\s가-힣]+/g) || [];
+  if (!words.length) return text.trim() ? [] : list;
+  const has = (s, w) => s.includes(w) || s.replaceAll(' ', '').includes(w);
+  const found = list.map(p => {
+    const more = p.findTitle + ' ' + p.findMore + ' ' + p.tags.join(' ').toLowerCase() + ' ' + p.intro.toLowerCase();
+    return [p, words.every(w => has(more, w)), words.filter(w => has(p.findTitle, w)).length];
+  }).filter(r => r[1]).sort((a, b) => b[2] - a[2]).map(r => r[0]);
+  return found.length ? found : list.filter(p => words.every(w => p.prompt.toLowerCase().includes(w)));
+};
