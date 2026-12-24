@@ -64,9 +64,7 @@ banner.className='consent';
 banner.setAttribute('aria-label',privacyLabel);
 banner.innerHTML='<div>'+choiceText+' <button class="privacy">'+privacyLabel+'</button></div><div class="choices">'+options+'</div>';
 function placeNotice(){
- if(!enabled||getPref('analytics')||dismissed)return;
- if(drawer.open)drawer.querySelector('.inside').prepend(banner);
- else document.querySelector('footer').before(banner)
+ /* no banner: opt-out lives in the footer privacy dialog */
 }
 let dismissed=false;
 function choose(yes){
