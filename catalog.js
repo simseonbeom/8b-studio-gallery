@@ -1,5 +1,46 @@
 window.catalog = [
   {
+    "id": "beomy-bear",
+    "title": "Beomy Bear",
+    "type": "Interactive Character",
+    "intro": "마우스를 움직이면 비니를 쓴 곰이 고개를 돌려 따라봅니다. 스크롤하면 섹션마다 자리를 옮기고, 하늘색 화면이 밤하늘로 바뀝니다.",
+    "tags": [
+      "곰",
+      "마우스 반응",
+      "스크롤",
+      "GSAP ScrollSmoother",
+      "React"
+    ],
+    "prompt": "Build Beomy Bot, a one-page website where a small robot turns its head to follow the pointer and travels with the visitor from section to section. The robot must feel like one continuous character, not a video that restarts. Use plain HTML, CSS and JavaScript with GSAP, ScrollTrigger, ScrollSmoother and SplitText. No framework and no bundler. Write the interface in English.\n\nVISUAL REFERENCES\nOpen these links before coding and download the media into the project.\n\nOpening view — https://beomy.ai/assets/beomy-bot.jpg\nLeft, front and right poses — https://beomy.ai/assets/beomy-bot-gaze.jpg\nGuide section — https://beomy.ai/assets/beomy-bot-guide.jpg\nClosing section — https://beomy.ai/assets/beomy-bot-outro.jpg\nSource clip of the head turn — https://beomy.ai/assets/beomy-bear-turn.mp4\nFinished page in motion — https://beomy.ai/assets/beomy-bear.mp4\nLive site — https://beomy.ai/beomy-bot/\nComplete source files — https://beomy.ai/assets/beomy-bot.zip\n\nIf the URLs are inaccessible, look for matching filenames in the supplied files. To use your own character, make a five-second clip on a plain black background with a locked camera, in which the head turns from the left, through the front, to the right.\n\nSTEP 1. Turn the clip into transparent frames\nDo not scrub the video element. Extract the frames in which the head really turns (36 to 88 of the supplied clip) and save them as 53 cropped WebP images of 736 by 860 with transparency. Remove only the black that connects to the edge of the picture, so the black visor stays solid. Also clear the small pockets between the antennas and the head. Correct the dark fringe on the outline, or it will show on a light page. Draw the frames on one canvas.\n\nSTEP 2. Match direction, not time\nThe head does not turn at a constant speed. Measure the horizontal center of the visor in every frame and keep the values in an array. Convert the pointer position into a visor position, then find the frame that matches. The left edge of the window is the first frame, the robot's own position is the front pose, and the right edge is the last frame. Ease toward the target so the head never jumps. The robot blinks as it passes the front, so if the pointer stops there, settle on the nearest frame with open eyes.\n\nSTEP 3. Set the page\nUse Raleway, 900 for headings and 500 for text. Ink is #0d0f10, the page is #e3e8eb and the single accent is #b84e00. Place a soft grey glow behind the robot in the first screen and let it fade out before the section ends, so no line shows between sections.\nOpening: heading and button on the left, large robot on the right.\nAbout: the robot moves to the left and looks at the text on the right.\nGuide: a pinned scene with the robot in the center and four steps around it. The robot turns to the step that is active.\nClosing: a near-black section where the robot rises large from the bottom edge.\n\nSTEP 4. Move one robot through every section\nPut an invisible slot in each section that marks the robot's place and size. On every frame, read the two nearest slots and blend between them according to scroll. Finish the sideways movement early, so the robot clears the next heading before it arrives. Fade in the centered headings only after the robot has moved out of the way. Layer the page as background, robot, then text.\nScrolling makes the robot look at the content of the current section. Moving the pointer makes it follow the pointer again.\n\nSTEP 5. Smooth the scroll\nCreate ScrollSmoother with smooth set to 1.2. Keep the robot inside the smoothed content, position it after ScrollSmoother updates in the same frame, and pin the guide with ScrollTrigger. On touch devices keep native scrolling, a fixed robot and a sticky guide. Send menu links through smoother.scrollTo.\n\nSTEP 6. Add small reactions with GSAP\nReveal headings line by line from behind a mask, with room below the baseline so letters like g and p are not cut. Let the robot float slowly while its shadow shrinks and grows. Lean it a few degrees toward the direction of travel. Nod when the guide step changes. Hop with a bounce when the robot is clicked. Pull buttons slightly toward the pointer and press them on click.\n\nSTEP 7. Finish\nOn narrow screens, stack the text and the robot, and show one guide step at a time. Test at 1440 by 810 and 375 by 812 with a mouse, a keyboard and touch. Keep visible focus, hide the canvas from screen readers, and turn off smoothing, reveals and hops when reduced motion is requested. Show the front pose first, then load the other frames. Deliver a runnable project with setup instructions.",
+    "preview": "assets/beomy-bear.mp4",
+    "poster": "assets/beomy-bear.jpg",
+    "kit": "assets/beomy-bear.zip",
+    "demo": "beomy-bear/",
+    "shots": [],
+    "refs": [
+      [
+        "assets/beomy-bear.jpg",
+        "첫 화면",
+        "왼쪽에는 둥글고 굵은 제목, 오른쪽에는 마우스를 따라보는 곰"
+      ],
+      [
+        "assets/beomy-bear-gaze.jpg",
+        "시선 세 방향",
+        "영상에서 하늘 배경을 지우고 뽑은 왼쪽, 정면, 오른쪽 프레임"
+      ],
+      [
+        "assets/beomy-bear-guide.jpg",
+        "단계 안내",
+        "가운데 선 곰이 지금 단계 쪽으로 고개를 돌립니다"
+      ],
+      [
+        "assets/beomy-bear-outro.jpg",
+        "마지막 장면",
+        "밤하늘 아래에서 크게 올라오는 곰"
+      ]
+    ]
+  },
+  {
     "id": "beomy-bot",
     "title": "Beomy Bot",
     "type": "Interactive Character",
