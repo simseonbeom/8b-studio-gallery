@@ -104,6 +104,25 @@ document.addEventListener('click',e=>{
  if(choice)choose(choice.dataset.choice==='yes')
 });
 document.querySelector('footer').insertAdjacentHTML('beforeend','<button class="privacy">'+privacyLabel+'</button>');
+
+/* 강의·채널 링크: 작품 상세 아래 한 줄 + 푸터 */
+const course=ko
+ ?{href:'https://inf.run/vHnSV',img:'assets/course-vibe.jpg',label:'온라인 강의 · 5편 무료',title:'바이브 코딩 & 바이브 디자인',sub:'이런 사이트, AI로 직접 만드는 법'}
+ :{href:'https://www.youtube.com/@beom-ssaem',img:'assets/course-vibe.jpg',label:'YouTube',title:'How each site is made',sub:'Full build videos, step by step'};
+function addCourse(){
+ const files=drawer.querySelector('.inside .files');
+ if(!files||drawer.querySelector('.course'))return;
+ files.insertAdjacentHTML('afterend','<a class="course" href="'+course.href+'" target="_blank" rel="noopener"><img src="'+course.img+'" alt="" width="96" height="60" loading="lazy"><span class="ct"><small>'+course.label+'</small><b>'+course.title+'</b><i>'+course.sub+'</i></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>');
+}
+new MutationObserver(addCourse).observe(drawer,{childList:true});addCourse();
+const sIcon={
+ yt:'<svg class="f" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>',
+ x:'<svg class="f" viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9Zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5Z"/></svg>',
+ th:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.6 7.4C16.8 4.9 14.8 3.5 12 3.5c-4.5 0-7.2 3.2-7.2 8.5s2.7 8.5 7.2 8.5c3.6 0 6.2-2 6.2-5 0-2.6-2.2-4.3-5.8-4.3-2.4 0-3.9 1.1-3.9 2.7 0 1.4 1.2 2.4 3 2.4 2.6 0 3.9-2 3.6-6.1"/></svg>',
+ inf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5Z"/><path d="M6.5 11.5v4.2c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.2M22 9.5v5"/></svg>'};
+const sLink=(href,k,label,iconOnly)=>'<a href="'+href+'" target="_blank" rel="noopener"'+(iconOnly?' aria-label="'+label+'" title="'+label+'"':'')+'>'+sIcon[k]+(iconOnly?'':label)+'</a>';
+document.querySelector('footer').insertAdjacentHTML('beforeend','<nav class="social" aria-label="'+(ko?'범쌤 채널':'Channels')+'">'+sLink('https://www.youtube.com/@beom-ssaem','yt','YouTube')+sLink('https://www.instagram.com/beom.ssaem/','ig','Instagram')+sLink('https://x.com/beom_ssaem','x','X',true)+(ko?sLink('https://www.threads.com/@beom.ssaem','th','Threads')+sLink('https://inf.run/vHnSV','inf','온라인 강의'):'')+'</nav>');
 window.addEventListener('storage',e=>{if(e.key==='beomy-analytics')location.reload()});
 if(getPref('analytics')!=='no')startAnalytics();
 showRoute();
