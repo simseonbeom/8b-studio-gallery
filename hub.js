@@ -1,7 +1,7 @@
 const lang=document.documentElement.lang, ko=lang==='ko';
 const route=p=>lang+(p?'-'+p.id:'')+'.html';
 const currentProject=()=>catalog.find(p=>location.pathname.endsWith('/'+route(p)));
-const baseTitle=ko?'Beomy.ai | 인터랙티브 웹 디자인과 AI 프롬프트':'Beomy.ai | Interactive Web Design & AI Prompts';
+const baseTitle=ko?'Beomy.ai · 범쌤 | 인터랙티브 웹 디자인과 AI 프롬프트':'Beomy.ai | Interactive Web Design & AI Prompts';
 const projectTitleFor=p=>p.title+' · '+p.work+' | Beomy.ai';
 function visitProject(p){
  document.title=projectTitleFor(p);
